@@ -1,0 +1,101 @@
+# Labels
+#
+# Sync with: gh label create <name> --color <color> --description <desc>
+# Or use a GitHub Actions label-sync workflow.
+
+# --- Type ---
+- name: "bug"
+  color: "d73a4a"
+  description: "Something isn't working"
+
+- name: "enhancement"
+  color: "a2eeef"
+  description: "New feature or request"
+
+- name: "documentation"
+  color: "0075ca"
+  description: "Improvements or additions to documentation"
+
+- name: "question"
+  color: "d876e3"
+  description: "Further information is requested"
+
+- name: "security"
+  color: "e11d48"
+  description: "Security-related issue or improvement"
+
+# --- Contributor ---
+- name: "good first issue"
+  color: "7057ff"
+  description: "Good for newcomers"
+
+- name: "help wanted"
+  color: "008672"
+  description: "Extra attention is needed"
+
+# --- Status ---
+- name: "triage"
+  color: "fbca04"
+  description: "Needs maintainer review and categorization"
+
+- name: "blocked"
+  color: "b60205"
+  description: "Cannot proceed until a dependency is resolved"
+
+- name: "wontfix"
+  color: "ffffff"
+  description: "This will not be worked on"
+
+- name: "duplicate"
+  color: "cfd3d7"
+  description: "This issue or pull request already exists"
+
+- name: "invalid"
+  color: "e4e669"
+  description: "This doesn't seem right"
+
+# --- Priority ---
+- name: "priority/critical"
+  color: "b60205"
+  description: "Must be addressed immediately"
+
+- name: "priority/high"
+  color: "d93f0b"
+  description: "Important and should be addressed soon"
+
+- name: "priority/medium"
+  color: "fbca04"
+  description: "Should be addressed in a future release"
+
+- name: "priority/low"
+  color: "0e8a16"
+  description: "Nice to have, not urgent"
+
+# --- Area ---
+- name: "area/core-runtime"
+  color: "1d76db"
+  description: "Boundary enforcement, classifier, policy evaluation"
+
+- name: "area/sdk-cli"
+  color: "1d76db"
+  description: "SDK APIs, middleware, CLI commands"
+
+- name: "area/security-compliance"
+  color: "1d76db"
+  description: "Secrets, PII, audit, compliance controls"
+
+- name: "area/integrations"
+  color: "1d76db"
+  description: "LangChain, CrewAI, AutoGen, MCP, coding agents"
+
+- name: "area/docs"
+  color: "1d76db"
+  description: "Documentation site and developer guides"
+
+- name: "area/ci-infra"
+  color: "1d76db"
+  description: "CI/CD, packaging, release automation"
+
+- name: "area/dashboard"
+  color: "1d76db"
+  description: "Web UI, metrics, observability"

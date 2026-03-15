@@ -1,26 +1,45 @@
+# Python
 __pycache__/
 *.py[cod]
 *.so
 *.egg-info/
+dist/
+build/
+
+# Virtual environments
 .venv/
 venv/
+
+# Environment variables
 .env
+.env.local
+
+# Testing & quality
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 coverage.xml
 htmlcov/
-dist/
-build/
-*.egg-info/
-logs/
+
+# IDE & editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
 .DS_Store
-.claude/
-docs/brainstom/
+
+# Logs
+logs/
+
+# Documentation build
+docs/brainstorm/
 site/
 
 # AI agent tooling (local to developer)
+.claude/
 .agents/
 skills-lock.json
 
@@ -37,5 +56,5 @@ alerts/
 contracts/
 plugins/
 policies/
-tenants/zimage test/
+tenants/
 DASHBOARD_DATA_MODEL.md

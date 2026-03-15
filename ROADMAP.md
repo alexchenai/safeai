@@ -4,7 +4,7 @@ For the full phase-by-phase roadmap with detailed capabilities, see [`docs/proje
 
 ## Current Status
 
-SafeAI has completed Phases 1–7 and is at **v0.8.1**.
+SafeAI has completed Phases 1–8 and is at **v0.9.1**.
 
 | Phase | Name | Version | Status |
 |-------|------|---------|--------|
@@ -15,7 +15,7 @@ SafeAI has completed Phases 1–7 and is at **v0.8.1**.
 | 5 | Dashboard and Enterprise | 0.5.0 | ✅ Complete |
 | 6 | Ecosystem and Community | 0.6.0 | ✅ Complete |
 | 7 | Intelligence Layer | 0.7.0 | ✅ Complete |
-| 8 | Skills and Ecosystem Hardening | 0.8.x | ✅ Complete |
+| 8 | Skills and Ecosystem Hardening | 0.9.x | ✅ Complete |
 
 ## What's Next
 

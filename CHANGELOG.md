@@ -4,7 +4,18 @@
 
 ### Added
 
+- `VISION.md` at repo root with project scope, decision framework, and core philosophy.
+- `SUPPORT.md` with support channels, response times, and triage guidance.
+- `.github/labels.yml` with 23 standardized labels (type, contributor, status, priority, area).
+- 3 `good first issue` tagged issues (#9, #10, #11) for new contributors.
+- Sponsor and project links section in README with Discussions, Support, Vision, and Governance links.
+
 ### Changed
+
+- `SECURITY.md` enhanced with 90-day embargo policy, escalation email, severity-based fix timelines, and supported versions table.
+- `ROADMAP.md` version updated from v0.8.1 to v0.9.1.
+- `.github/FUNDING.yml` expanded with placeholder tiers for additional platforms.
+- `.gitignore` cleaned up: removed malformed entries, fixed typo, added IDE exclusions (`.vscode/`, `.idea/`, `*.swp`).
 
 ## 0.9.1 - 2026-03-15
 
