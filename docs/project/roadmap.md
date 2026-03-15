@@ -1,7 +1,5 @@
 # SafeAI Roadmap
 
-For the full phase-by-phase roadmap with detailed capabilities, see [`docs/project/roadmap.md`](docs/project/roadmap.md).
-
 ## Current Status
 
 SafeAI has completed Phases 1–8 and is at **v0.9.1**.

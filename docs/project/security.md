@@ -23,10 +23,10 @@ We recommend always running the latest release.
 
 ### How to report
 
-Send your report to the maintainers listed in `MAINTAINERS.md` via:
+Send your report to the maintainers listed in [MAINTAINERS.md](maintainers.md) via:
 
 - **GitHub Security Advisories:** Use the "Report a vulnerability" button on the [Security tab](https://github.com/enendufrankc/safeai/security/advisories) of the repository.
-- **Email:** If Security Advisories are not available, contact the maintainers directly via the email addresses listed in `MAINTAINERS.md`.
+- **Email:** If Security Advisories are not available, contact the maintainers directly via the email addresses listed in [MAINTAINERS.md](maintainers.md).
 
 ### What to include
 
