@@ -251,9 +251,11 @@ SafeAI is maintained by volunteers. If it helps secure your AI systems, consider
 
 ## Project
 
-- [Vision](VISION.md) — What we build, what we don't, and why
-- [Roadmap](ROADMAP.md) — Current status and what's next
-- [Governance](GOVERNANCE.md) — How decisions are made
+- [Vision](docs/project/vision.md) — What we build, what we don't, and why
+- [Roadmap](docs/project/roadmap.md) — Current status and what's next
+- [Governance](docs/project/governance.md) — How decisions are made
+- [Maintainers](docs/project/maintainers.md) — Who maintains what
+- [Compatibility](docs/project/compatibility.md) — Versioning and schema guarantees
 - [Changelog](CHANGELOG.md) — Release history
 
 ## License

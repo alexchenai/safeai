@@ -1,122 +1,78 @@
-# Compatibility Policy
+# SafeAI Compatibility Policy
 
-This document defines SafeAI's versioning scheme, compatibility guarantees, and the process for introducing breaking changes.
+This document defines compatibility guarantees for SafeAI interfaces, schemas, and releases.
 
----
+## 1) Scope
 
-## Scope
+This policy covers:
 
-This compatibility policy covers the following public interfaces:
+- Python SDK public APIs
+- CLI commands and flags
+- HTTP proxy/gateway APIs
+- Configuration and policy schemas
+- Migration behavior between released versions
 
-| Interface | Examples |
-|-----------|----------|
-| **SDK (Python API)** | `SafeAI` class methods, `ScanResult` models, middleware base classes |
-| **CLI** | Command names, flags, output formats |
-| **HTTP API** | Proxy endpoints, request/response schemas, status codes |
-| **Configuration schemas** | `safeai.yaml` structure, policy rule format, agent identity format |
-| **Plugin entry points** | `safeai_detectors`, `safeai_adapters`, `safeai_policy_templates` |
+Internal implementation details are not considered stable unless explicitly documented as public.
 
-Internal modules (anything not documented in the API Reference or this list) may change without notice.
+## 2) Versioning policy
 
----
+### Pre-1.0 phase (`0.y.z`)
 
-## Pre-1.0 Versioning
+- `z` (patch): bug fixes and security fixes only; no intentional breaking changes.
+- `y` (minor): new features and controlled breaking changes allowed only with migration notes.
+- Breaking changes in pre-1.0 must be clearly called out in release notes.
 
-SafeAI uses `0.y.z` versioning while the API stabilizes before the 1.0 release.
+### Stable phase (`1.0.0+`)
 
-| Segment | Meaning |
-|---------|---------|
-| `z` (patch) | Bug fixes only. No new features, no breaking changes. |
-| `y` (minor) | New features and controlled breaking changes. Every breaking change is documented in the [Changelog](../changelog.md) with migration guidance. |
+SafeAI follows SemVer:
 
-!!! warning "Pre-1.0 stability"
-    During the `0.y.z` phase, minor releases **may** include breaking changes. We minimize these and always document them, but strict backward compatibility is not guaranteed until 1.0.
+- `MAJOR`: breaking change
+- `MINOR`: backward-compatible feature additions
+- `PATCH`: backward-compatible fixes
 
----
+## 3) Schema compatibility
 
-## Post-1.0 Versioning
+SafeAI schema files are versioned under `schemas/<version>/`.
 
-After the 1.0 release, SafeAI will follow strict [Semantic Versioning](https://semver.org/):
+Current schema version: `v1alpha1`.
 
-| Segment | Meaning |
-|---------|---------|
-| `z` (patch) | Bug fixes only |
-| `y` (minor) | New features, backward-compatible |
-| `x` (major) | Breaking changes |
+Rules:
 
----
+- Additive fields are backward-compatible.
+- Field removal, rename, or behavior change is breaking.
+- Enum value removal is breaking.
+- Enum value addition is non-breaking only if consumers are documented to tolerate unknown values.
 
-## Schema Compatibility Rules
+## 4) Deprecation policy
 
-Configuration and data schemas follow these rules:
+When deprecating a public field, flag, API, or behavior:
 
-### Additive changes (backward-compatible)
+1. Mark it deprecated in docs and release notes.
+2. Keep support for at least one minor release cycle before removal.
+3. Provide a migration path with explicit before/after examples.
 
-These changes are allowed in any minor release:
+Security exceptions may accelerate deprecation/removal when needed to protect users.
 
-- Adding new optional fields with sensible defaults
-- Adding new enum values to existing fields
-- Adding new policy rule types
-- Adding new CLI flags with default behavior matching the previous release
+## 5) Breaking change process
 
-### Breaking changes
+A breaking change requires:
 
-These changes require a version bump and migration guidance:
+- A design issue or proposal documenting rationale and alternatives
+- Migration guidance in release notes
+- Approval per [`GOVERNANCE.md`](governance.md)
+- Compatibility tests or fixtures showing expected behavior
 
-- Removing or renaming fields
-- Changing the type of an existing field
-- Changing the default value of an existing field in a way that alters behavior
-- Removing CLI flags or changing their meaning
-- Changing HTTP endpoint paths or response structures
+## 6) Support window
 
----
+Until first stable release, only `main` is supported for security fixes.
+After stable release, supported versions and maintenance windows will be documented here.
 
-## Deprecation Policy
+## 7) Release note requirements
 
-Before removing any public interface, SafeAI follows a deprecation cycle:
+Each release must include:
 
-1. **Deprecation notice.** The feature is marked as deprecated in the documentation and emits a runtime deprecation warning when used.
+- Compatibility impact summary
+- Deprecations introduced
+- Breaking changes (if any)
+- Migration steps and fallback guidance
 
-2. **Migration guidance.** The deprecation notice includes instructions for migrating to the replacement.
-
-3. **Minimum retention.** Deprecated features are retained for at least **2 minor releases** before removal.
-
-4. **Removal.** The feature is removed in a subsequent minor release (pre-1.0) or major release (post-1.0). Removal is documented in the Changelog.
-
-### Example timeline (pre-1.0)
-
-| Version | Event |
-|---------|-------|
-| 0.7.0 | Feature X deprecated, warning added, migration guide published |
-| 0.8.0 | Feature X still works, warning emitted |
-| 0.9.0 | Feature X removed |
-
----
-
-## Breaking Change Process
-
-When a breaking change is necessary:
-
-1. **Open an issue** explaining why the change is needed and what alternatives were considered.
-2. **Get maintainer approval** (2 approvals for significant changes).
-3. **Implement the deprecation** in the current release (if following the deprecation cycle).
-4. **Document the change** in the Changelog with:
-    - What changed
-    - Why it changed
-    - How to migrate
-5. **Update all documentation** and examples to reflect the new behavior.
-
-!!! tip "Avoiding breaking changes"
-    Most features can be added in a backward-compatible way by using optional parameters with defaults, new endpoints alongside existing ones, or configuration flags that opt in to new behavior.
-
----
-
-## Testing Compatibility
-
-SafeAI's test suite includes backward-compatibility checks:
-
-- **Config loading tests** verify that older config files still load correctly with default values for new fields.
-- **CLI output tests** verify that existing flag combinations produce expected results.
-- **Schema validation tests** verify that documents valid under the previous schema are still valid under the current one.
-
-Contributors are expected to run these tests and avoid introducing unintentional breaking changes.

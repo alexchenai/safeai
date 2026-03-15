@@ -46,7 +46,7 @@ This Code of Conduct applies to all SafeAI project spaces, including:
 
 ## Reporting
 
-If you experience or witness unacceptable behavior, please report it to the project maintainers listed in `MAINTAINERS.md` in the repository root.
+If you experience or witness unacceptable behavior, please report it to the project maintainers listed in [`MAINTAINERS.md`](../project/maintainers.md).
 
 When reporting, please include:
 

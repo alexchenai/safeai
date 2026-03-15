@@ -2,24 +2,37 @@
 
 ## AI agents should feel safe and predictable
 
-SafeAI exists because AI agents are becoming autonomous participants in production systems -- reading data, calling APIs, writing code, managing infrastructure -- and there is no standard way to enforce security boundaries around what they can see, do, and say.
+SafeAI exists because AI agents are becoming autonomous participants in production systems — reading data, calling APIs, writing code, managing infrastructure — and there is no standard way to enforce security boundaries around what they can see, do, and say.
 
 SafeAI is the runtime boundary layer that makes AI agent systems safe by default.
 
 ---
 
-## Why This Matters Now
+## What We Do
 
-The problem is not theoretical. Real incidents are already happening:
+- **Runtime security enforcement** at input, action, and output boundaries
+- **Secret and PII detection** before data reaches any LLM
+- **Policy-driven tool control** with contracts, identity, and approval workflows
+- **Framework-agnostic integration** with LangChain, CrewAI, AutoGen, Claude ADK, Google ADK, and any HTTP-based stack
+- **Audit trail and compliance** with immutable logging and cost governance
+- **AI-powered configuration** through the intelligence layer
 
-- Agents leaking API keys and credentials through model output.
-- Autonomous coding tools executing destructive commands without review.
-- Multi-agent systems passing sensitive data between agents with no access control.
-- PII flowing through agent pipelines with no detection or redaction.
+## What We Don't Do
 
-The industry response has been fragmented: each framework builds its own partial safety layer, each organization writes ad-hoc guardrails, and security teams are left to audit systems they cannot inspect.
+- Replace model safety training or alignment research
+- Provide hosted LLM inference or model fine-tuning
+- Build application-layer business logic or workflow orchestration
+- Offer proprietary, closed-source security — our enforcement engine must be inspectable
 
-SafeAI provides a single, framework-agnostic answer to all of these problems.
+## Decision Framework
+
+We say **no** to features that:
+
+1. **Expand scope** beyond runtime boundary enforcement without clear security benefit
+2. **Add framework coupling** that breaks the framework-agnostic principle
+3. **Introduce non-determinism** in the enforcement path (security decisions must be predictable)
+4. **Increase maintenance burden** beyond what the maintainer team can sustain
+5. **Compromise auditability** by hiding enforcement logic or decision rationale
 
 ---
 
@@ -39,7 +52,7 @@ Given the same input and policy, SafeAI always produces the same decision. There
 
 ### Invisible when working
 
-SafeAI adds negligible latency and requires zero changes to agent application code when used through framework adapters. Developers should not feel the safety layer. It should simply be there, working.
+SafeAI adds negligible latency and requires zero changes to agent application code when used through framework adapters. Developers should not feel the safety layer.
 
 ### Framework-agnostic
 
@@ -57,6 +70,6 @@ We want to reach a point where, when someone asks a team "How do you secure your
 
 > "We use SafeAI."
 
-Not because it is the only option, but because it is the obvious one -- the way teams reach for well-established tools in other domains. A single runtime layer that handles detection, enforcement, auditing, and access control across every agent framework, every deployment model, and every compliance requirement.
+Not because it is the only option, but because it is the obvious one — the way teams reach for well-established tools in other domains. A single runtime layer that handles detection, enforcement, auditing, and access control across every agent framework, every deployment model, and every compliance requirement.
 
 That is the future we are building toward.

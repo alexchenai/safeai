@@ -38,7 +38,7 @@ Include:
 
 Have an idea? Open an issue using the [feature request template](https://github.com/enendufrankc/safeai/issues/new?template=feature_request.yml).
 
-Before requesting, check the [roadmap](ROADMAP.md) and [vision](VISION.md) to see if it aligns with project direction.
+Before requesting, check the [roadmap](docs/project/roadmap.md) and [vision](docs/project/vision.md) to see if it aligns with project direction.
 
 ### 🔒 Security Vulnerabilities
 

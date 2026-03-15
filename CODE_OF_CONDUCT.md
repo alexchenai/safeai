@@ -30,7 +30,7 @@ This Code of Conduct applies in all project spaces, including:
 
 If you experience or witness unacceptable behavior:
 
-- Report privately to project maintainers listed in `MAINTAINERS.md`.
+- Report privately to project maintainers listed in [`MAINTAINERS.md`](docs/project/maintainers.md).
 - If private contact details are not yet listed, use repository administrators via GitHub.
 - Do not include sensitive personal details in public issues.
 

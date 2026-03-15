@@ -18,7 +18,7 @@ Preferred channels (in order):
 
 1. **GitHub Private Vulnerability Reporting** — use the [Security Advisories](https://github.com/enendufrankc/safeai/security/advisories) tab on this repository (preferred)
 2. **Email** — [safeai.security@proton.me](mailto:safeai.security@proton.me) for direct contact
-3. **Maintainer contact** — reach out to maintainers listed in [`MAINTAINERS.md`](MAINTAINERS.md) if the above channels are unavailable
+3. **Maintainer contact** — reach out to maintainers listed in [`MAINTAINERS.md`](docs/project/maintainers.md) if the above channels are unavailable
 
 ## What to include in a report
 
@@ -60,7 +60,7 @@ Preferred channels (in order):
 If you do not receive an acknowledgment within 48 hours, or if you believe a report is not being handled appropriately:
 
 1. Email [safeai.security@proton.me](mailto:safeai.security@proton.me) with "ESCALATION" in the subject line
-2. Contact maintainers directly via the channels listed in [`MAINTAINERS.md`](MAINTAINERS.md)
+2. Contact maintainers directly via the channels listed in [`MAINTAINERS.md`](docs/project/maintainers.md)
 
 ## Disclosure process
 
