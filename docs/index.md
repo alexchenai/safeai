@@ -15,15 +15,14 @@ hide:
 ███████ ██   ██ ██      ███████ ██   ██ ██</pre>
 </div>
 
-<p class="eyebrow">The runtime security layer for AI agents</p>
+<p class="eyebrow">Runtime Security for AI Agents</p>
 
-# SafeAI
+# Your AI agents are powerful.<br><span class="text-accent">Make them safe.</span>
 
-<p class="tagline">Block secrets. Redact PII. Enforce policies. Control tools. Approve actions.<br>
-Secure the full path from prompt to tool call to model output across any provider, framework, and deployment surface.</p>
+<p class="tagline">Block secrets before they leak. Redact PII before it escapes. Enforce policies before damage happens. SafeAI intercepts every prompt, tool call, and model response — across any provider, framework, and deployment.</p>
 
 <div class="hero-command">
-<code>$ uv pip install safeai &amp;&amp; python -c "from safeai import SafeAI; SafeAI.quickstart()"</code>
+<code>$ pip install safeai-sdk && python -c "from safeai import SafeAI; SafeAI.quickstart()"</code>
 </div>
 
 </div>
@@ -38,9 +37,39 @@ Secure the full path from prompt to tool call to model output across any provide
 
 </div>
 
+---
+
+<div class="section-header" markdown>
+<p class="section-kicker">The Problem</p>
+<h2>AI Agents Ship to Production Unprotected</h2>
+</div>
+
+<div class="problem-block" markdown>
+
+### Every day, AI agents in production are:
+
+- **Leaking secrets** — API keys, tokens, and credentials embedded in prompts flow straight to LLM providers
+- **Exposing PII** — customer emails, phone numbers, and SSNs appear in model responses, logs, and downstream systems
+- **Calling unauthorized tools** — agents execute shell commands, access databases, and modify files without guardrails
+- **Running dangerous operations** — `rm -rf /`, `DROP TABLE`, force pushes — with no human in the loop
+
+Model safety training doesn't prevent any of this. You need enforcement at runtime, at the exact points where data crosses trust boundaries.
+
+</div>
+
+<div class="solution-block" markdown>
+
+### SafeAI: Security enforcement where incidents actually happen
+
+SafeAI is a **runtime security layer** that intercepts every prompt, tool call, agent message, and model response. It enforces deterministic policies — not AI judgment — at three boundaries. Every decision is logged. Every action is auditable. No exceptions.
+
+</div>
+
+---
+
 <div class="section-header" markdown>
 <p class="section-kicker">Quick Start</p>
-<h2>Two Lines. That's It.</h2>
+<h2>Two Lines. Full Protection.</h2>
 </div>
 
 <div class="quickstart-block" markdown>
@@ -54,14 +83,14 @@ ai = SafeAI.quickstart()
 Now wrap any AI call:
 
 ```python
-# Scan prompts before they leave
+# Block secrets before they reach the model
 scan = ai.scan_input("Summarize this: API_KEY=sk-ABCDEF1234567890")
-# => BLOCKED: Secrets must never cross any boundary.
+# => BLOCKED: secret detected — never leaves your system
 
-# Guard responses before you use them
+# Redact PII from responses before users see them
 guard = ai.guard_output("Contact alice@example.com or call 555-123-4567")
 print(guard.safe_output)
-# => Contact [REDACTED] or call [REDACTED]
+# => "Contact [REDACTED] or call [REDACTED]"
 ```
 
 </div>
@@ -70,92 +99,149 @@ print(guard.safe_output)
 
 [Get Started](getting-started/installation.md){ .md-button .md-button--primary }
 [View on GitHub](https://github.com/enendufrankc/safeai){ .md-button }
-[Auto-Configure with Intelligence Layer](guides/intelligence.md){ .md-button }
+[Auto-Configure with AI](guides/intelligence.md){ .md-button }
 
 </div>
 
 ---
 
 <div class="section-header" markdown>
-<p class="section-kicker">Capabilities</p>
+<p class="section-kicker">Why SafeAI</p>
+<h2>Built for How AI Agents Actually Fail</h2>
+</div>
+
+<div class="scenario-grid" markdown>
+
+<div class="scenario-card" markdown>
+<span class="scenario-emoji">🔑</span>
+
+#### A developer pastes credentials into a prompt
+
+SafeAI's input boundary detects the secret and **blocks the request before it ever reaches the LLM**. The incident is logged and an alert fires.
+</div>
+
+<div class="scenario-card" markdown>
+<span class="scenario-emoji">📧</span>
+
+#### A model response contains customer emails
+
+SafeAI's output guard **redacts all PII** — emails, phone numbers, SSNs, credit cards — before the response reaches your application or your users.
+</div>
+
+<div class="scenario-card" markdown>
+<span class="scenario-emoji">⚡</span>
+
+#### An agent tries to run `rm -rf /`
+
+SafeAI's action boundary intercepts the tool call and **blocks the dangerous command**. The agent receives a denial, not a destroyed filesystem.
+</div>
+
+<div class="scenario-card" markdown>
+<span class="scenario-emoji">🤝</span>
+
+#### A high-risk operation needs human sign-off
+
+SafeAI's approval workflow **pauses the action and queues it for review**. The agent waits for a human to approve or deny — with TTL and deduplication.
+</div>
+
+</div>
+
+---
+
+<div class="section-header" markdown>
+<p class="section-kicker">Platform</p>
 <h2>Everything You Need to Secure AI Agents</h2>
+</div>
+
+<div class="stats-grid" markdown>
+
+<div class="stat-card" markdown>
+<span class="stat-number">3</span>
+<span class="stat-label">Runtime Boundaries</span>
+</div>
+
+<div class="stat-card" markdown>
+<span class="stat-number">80+</span>
+<span class="stat-label">Built-in Detectors</span>
+</div>
+
+<div class="stat-card" markdown>
+<span class="stat-number">5</span>
+<span class="stat-label">AI Advisory Agents</span>
+</div>
+
+<div class="stat-card" markdown>
+<span class="stat-number">8</span>
+<span class="stat-label">Compliance Skill Packs</span>
+</div>
+
 </div>
 
 <div class="feature-grid" markdown>
 
 <div class="feature-card" markdown>
 ### :material-brain: Intelligence Layer
-5 AI advisory agents for auto-config, policy recommendations, incident explanation, compliance mapping, and integration code generation. BYOM -- bring your own model.
+5 AI advisory agents that auto-configure policies, recommend rules, explain incidents, map compliance, and generate integration code. Bring your own model.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-shield-lock: Secret Detection
-API keys, tokens, and credentials are blocked before they reach any LLM.
+API keys, tokens, and credentials blocked before they reach any LLM. Pattern-based and contextual detection across all boundaries.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-account-lock: PII Protection
-Emails, phone numbers, SSNs, and credit cards are redacted or blocked automatically.
+Emails, phone numbers, SSNs, and credit cards redacted or blocked automatically. Nested JSON and file payloads included.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-file-document-check: Policy Engine
-Priority-based rules with tag hierarchies, hot reload, and custom rules in YAML.
+Priority-based YAML rules with tag hierarchies, boundary-specific matching, hot reload, and schema validation.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-handshake: Tool Contracts
-Declare what each tool accepts and emits — undeclared tools are denied.
+Declare what each tool accepts and emits. Undeclared tools are denied. Per-field stripping and response filtering built in.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-badge-account: Agent Identity
-Bind agents to specific tools and clearance levels for fine-grained control.
+Bind agents to tools and clearance levels. Cross-agent messaging is policy-gated. Zero-trust by default.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-check-decagram: Approval Workflows
-Human-in-the-loop approval for high-risk actions with TTL and deduplication.
+Human-in-the-loop gates for high-risk operations. Persistent queue with TTL, deduplication, and approve/deny flow.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-lock: Encrypted Memory
-Schema-enforced agent memory with field-level encryption and auto-expiry.
+Schema-enforced agent memory with field-level encryption and automatic expiry. Agents never access raw protected data.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-key-chain: Capability Tokens
-Scoped, time-limited tokens for secret access — agents never see raw credentials.
+Scoped, time-limited tokens for secret access. Session-bound. Env, Vault, and AWS backends supported.
 </div>
 
 <div class="feature-card" markdown>
-### :material-clipboard-text-clock: Audit Logging
-Every decision logged with context hash, filterable by agent, action, tag, and time.
-</div>
-
-<div class="feature-card" markdown>
-### :material-file-search: Structured Scanning
-Scan nested JSON payloads and files, not just flat strings.
-</div>
-
-<div class="feature-card" markdown>
-### :material-message-lock: Agent Messaging
-Policy-gated agent-to-agent communication across trust boundaries.
+### :material-clipboard-text-clock: Audit Trail
+Every decision logged with context hash. Filter by agent, action, boundary, tool, session, and time range.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-alert-octagon: Dangerous Commands
-Block `rm -rf /`, `DROP TABLE`, fork bombs, pipe-to-shell, and force pushes.
+Blocks `rm -rf /`, `DROP TABLE`, fork bombs, pipe-to-shell, and force pushes before they execute.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-text-search: Content Moderation
-80+ detector patterns for toxicity, prompt injection, jailbreaks, and topic restrictions — all local, no external APIs.
+80+ local detectors for toxicity, prompt injection, jailbreaks, and topic restrictions. No external API calls.
 </div>
 
 <div class="feature-card" markdown>
 ### :material-currency-usd: Cost Governance
-Track token usage, enforce budgets with hard blocks and alerts, and extract costs from OpenAI, Anthropic, and Google responses.
+Track token usage, enforce budgets with hard blocks and alerts, extract costs from OpenAI, Anthropic, and Google responses.
 </div>
 
 <div class="feature-card" markdown>
@@ -165,12 +251,12 @@ Track token usage, enforce budgets with hard blocks and alerts, and extract cost
 
 <div class="feature-card" markdown>
 ### :material-puzzle: Skills System
-Install pre-built security packages — GDPR, HIPAA, PCI-DSS, prompt injection shields — from the skills registry.
+Install GDPR, HIPAA, PCI-DSS, prompt injection shields, and more from the registry. One command, full compliance.
 </div>
 
 <div class="feature-card" markdown>
-### :material-bell-ring: Alerting &amp; Observability
-File, webhook, Slack, email, PagerDuty, and Opsgenie channels with Prometheus metrics and real-time WebSocket streaming.
+### :material-bell-ring: Alerting & Observability
+File, webhook, Slack, email, PagerDuty, and Opsgenie channels. Prometheus metrics. Real-time WebSocket streaming.
 </div>
 
 </div>
@@ -187,139 +273,61 @@ File, webhook, Slack, email, PagerDuty, and Opsgenie channels with Prometheus me
             │
             ▼
   ┌──────────────────────┐
-  │   Input Boundary     │  `scan_input`, `scan_structured_input`, `scan_file_input`
+  │   Input Boundary     │  scan_input · scan_structured_input · scan_file_input
   │   Detect + classify  │  secrets, PII, policy tags, nested payloads, files
   └──────────┬───────────┘
              │
              ▼
   ┌──────────────────────┐
-  │   Core Policy Plane  │  policy engine, classifier, audit, config loader
-  │   Deterministic      │  hot reload, rule priorities, boundary-specific rules
+  │   Core Policy Plane  │  deterministic rules, hot reload, boundary-specific matching
   └───────┬───────┬──────┘
           │       │
           │       └──────────────┐
           ▼                      ▼
   ┌──────────────────────┐  ┌──────────────────────┐
   │  Action Boundary     │  │  Output Boundary     │
-  │  intercept tool/API  │  │  `guard_output`      │
-  │  calls + messages    │  │  redact / block /    │
-  │  contracts, identity │  │  fallback response   │
-  │  approvals, secrets  │  └──────────┬───────────┘
-  └──────────┬───────────┘             │
-             │                         ▼
-             ▼                  Users / Apps / Agents
-   Tools / APIs / Agent Peers
+  │  intercept tool/API  │  │  guard_output        │
+  │  contracts, identity │  │  redact / block /    │
+  │  approvals, secrets  │  │  fallback response   │
+  └──────────┬───────────┘  └──────────┬───────────┘
+             │                         │
+             ▼                         ▼
+   Tools / APIs / Agents        Users / Apps / Agents
 
-  Deployment surfaces: Python SDK, CLI, HTTP proxy/sidecar, gateway proxy, MCP server
-  Optional control planes: dashboard, alerts, plugins, templates, intelligence advisors
+  Deployment: SDK · CLI · HTTP proxy · MCP server · dashboard
 ```
-
-SafeAI enforces security at the boundaries where data enters, exits, and crosses trust lines. Every prompt, tool call, agent message, file payload, and model response is evaluated before it moves to the next system.
-
-### End-to-End Flow
-
-1. Input enters through the SDK, proxy, CLI, or framework adapter.
-2. Detectors classify secrets, PII, and custom policy tags.
-3. The policy engine evaluates boundary-specific YAML rules and returns `allow`, `redact`, `block`, or `require_approval`.
-4. Action requests are checked against tool contracts, agent identity bindings, secret access controls, and approval workflows.
-5. Output is guarded before it reaches users, downstream tools, or other agents.
-6. Every decision is written to audit logs and exposed to metrics, dashboard views, and intelligence workflows.
-
-### Core Runtime Components
-
-| Layer | What it does | Key modules |
-|:---|:---|:---|
-| Detection and classification | Finds secrets, PII, and custom matches in text, files, and structured payloads | `safeai/core/scanner.py`, `safeai/core/structured.py`, `safeai/core/classifier.py`, `safeai/detectors/*` |
-| Policy enforcement | Applies deterministic boundary rules with priorities, tag matching, and hot reload | `safeai/core/policy.py`, `safeai/config/loader.py` |
-| Action control | Governs tool calls, agent messaging, contracts, identity, and approvals | `safeai/core/interceptor.py`, `safeai/core/contracts.py`, `safeai/core/identity.py`, `safeai/core/approval.py` |
-| Output protection | Redacts or blocks unsafe model output before release | `safeai/core/guard.py` |
-| Audit and observability | Records every decision and exposes query/metrics surfaces | `safeai/core/audit.py`, `safeai/proxy/metrics.py`, `safeai/dashboard/*` |
-| Secure state and secrets | Protects memory, secret access, and capability-token based retrieval | `safeai/core/memory.py`, `safeai/secrets/manager.py`, `safeai/secrets/capability.py` |
-| Integration surfaces | Embeds SafeAI into frameworks, coding agents, APIs, and infrastructure | `safeai/middleware/*`, `safeai/proxy/*`, `safeai/mcp/server.py`, `safeai/agents/installers/*` |
-| Advisory intelligence | Generates recommendations and staged configs without entering the enforcement path | `safeai/intelligence/*` |
-
-### Deployment Model
-
-SafeAI is designed so the same enforcement model can run in multiple places:
-
-- In-process via the Python SDK for direct application integration.
-- As a CLI and hook layer for local coding agents and developer workflows.
-- As an HTTP sidecar or gateway proxy for language-agnostic enforcement.
-- As an MCP server for MCP-compatible agent clients.
-- With dashboard, alerts, templates, plugins, and intelligence agents layered on top for operations at scale.
 
 ### Design Guarantees
 
-- Deterministic enforcement at runtime. AI does not make final security decisions.
-- Policy-as-data with versioned YAML instead of hidden logic in application code.
-- Framework-agnostic core with thin adapters around it.
-- Full auditability across input, action, and output boundaries.
-- Human approval for high-risk operations without exposing raw protected data to AI systems.
+- **Deterministic enforcement.** AI does not make security decisions — deterministic policy rules do.
+- **Policy-as-data.** Versioned YAML, not hidden logic in application code.
+- **Framework-agnostic.** Thin adapters around a single enforcement core.
+- **Full auditability.** Every boundary crossing is logged and queryable.
+- **Human approval.** High-risk operations require human sign-off without exposing protected data to AI.
 
 [Full architecture documentation :material-arrow-right:](project/architecture.md){ .architecture-link }
 
 ---
 
 <div class="section-header" markdown>
-<p class="section-kicker">Roadmap</p>
-<h2>Platform Evolution</h2>
+<p class="section-kicker">In Action</p>
+<h2>See It Work</h2>
 </div>
 
-SafeAI has been built in phases, with each phase expanding the runtime while preserving the same boundary model.
-
-### Delivered
-
-| Phase | Status | Major outcomes |
-|:---|:---|:---|
-| Phase 1: Foundation | Complete | Core SDK, detectors, policy engine, output guard, audit logging, memory, validation CLI |
-| Phase 2: Tool Control | Complete | Tool contracts, action-boundary interception, agent identity, richer audit context, LangChain adapter |
-| Phase 3: Secrets and Approvals | Complete | Approval workflows, secret backends, encrypted handle resolution, Claude ADK and Google ADK support |
-| Phase 4: Proxy and Scale | Complete | HTTP proxy, forwarding/gateway modes, metrics, production API surface |
-| Phase 5: Dashboard and Enterprise | Complete | Dashboard APIs/UI, RBAC, tenant isolation, alerting scaffolds, enterprise operations model |
-| Phase 6: Ecosystem and Community | Complete | Plugin system, CrewAI and AutoGen adapters, structured/file scanning, templates, coding-agent hooks, MCP |
-| Phase 7: Intelligence Layer | Complete | BYOM intelligence backend, metadata sanitization, 5 advisory agents, staging workflow, proxy/dashboard intelligence endpoints |
-| Phase 8: Skills and Ecosystem Hardening | Complete | Skills system with 8 packages, alerts CLI, observe CLI, SPDX compliance, JSON schemas, interactive init, PyPI publishing |
-
-### Current Platform Scope
-
-The project now covers the full agent security stack:
-
-- Input scanning for text, files, and nested structured payloads.
-- Action control for tool calls, API requests, and agent-to-agent messaging.
-- Output redaction and blocking before release.
-- Policy templates, plugins, secrets, encrypted memory, approvals, and audit trails.
-- SDK, CLI, proxy, dashboard, coding-agent hooks, and MCP deployment surfaces.
-- Intelligence workflows for auto-configuration, policy recommendation, incident explanation, compliance mapping, and integration generation.
-
-### Planned Next
-
-| Initiative | Direction |
-|:---|:---|
-| Go-based proxy | Lower-latency proxy runtime for high-throughput deployments |
-| Cloud offering | Hosted policy management, audit storage, and dashboard operations |
-| Browser extension | Client-side boundary enforcement for browser-based AI tools |
-| Agent observability | Distributed tracing and richer cross-agent runtime visibility |
-
-[Full roadmap :material-arrow-right:](project/roadmap.md){ .architecture-link }
-
----
-
-## See It in Action
-
 !!! example "Securing OpenClaw with SafeAI"
-    A complete walkthrough running SafeAI as a sidecar alongside [OpenClaw](https://openclaw.ai/) — an open-source personal AI assistant with shell access, file system permissions, and messaging across WhatsApp, Telegram, Slack, Discord, and more.
+    A complete walkthrough running SafeAI as a sidecar alongside [OpenClaw](https://openclaw.ai/) — an open-source personal AI assistant with shell access, file system permissions, and cross-platform messaging.
 
-    Covers: secret detection, PII protection, tool contracts, dangerous command blocking, structured payload scanning, audit logging, and proxy/sidecar deployment — all without modifying OpenClaw's source code.
+    Covers: secret detection, PII protection, tool contracts, dangerous command blocking, structured payload scanning, audit logging, and proxy deployment — **all without modifying OpenClaw's source code.**
 
     **[Read the full use case :material-arrow-right:](examples/openclaw.md)**
 
 !!! example "SDK Quick Start Examples"
-    Progressive examples covering input scanning, output guarding, structured payloads, file scanning, memory operations, API tiers, typed results, and content moderation — all aligned with real E2E test scenarios.
+    Progressive examples: input scanning, output guarding, structured payloads, file scanning, memory operations, API tiers, typed results, and content moderation.
 
     **[Try the SDK examples :material-arrow-right:](examples/sdk-quickstart.md)**
 
-!!! example "Proxy &amp; API Deployment"
-    Deploy SafeAI as an HTTP proxy with full REST API coverage — health checks, scanning endpoints, approval workflows, dashboard, WebSocket streaming, and OpenAPI documentation.
+!!! example "Proxy & API Deployment"
+    Deploy SafeAI as an HTTP proxy — health checks, scanning endpoints, approval workflows, dashboard, WebSocket streaming, and OpenAPI documentation.
 
     **[Deploy the proxy :material-arrow-right:](examples/proxy-deployment.md)**
 
@@ -343,36 +351,36 @@ The project now covers the full agent security stack:
 
 ## Install SafeAI
 
-=== "uv (recommended)"
-
-    ```bash
-    uv pip install safeai
-    ```
-
 === "pip"
 
     ```bash
-    pip install safeai
+    pip install safeai-sdk
+    ```
+
+=== "uv (fast)"
+
+    ```bash
+    uv pip install safeai-sdk
     ```
 
 With extras:
 
-=== "uv (recommended)"
-
-    ```bash
-    uv pip install "safeai[vault]"   # HashiCorp Vault backend
-    uv pip install "safeai[aws]"     # AWS Secrets Manager backend
-    uv pip install "safeai[mcp]"     # MCP server for coding agents
-    uv pip install "safeai[all]"     # Everything
-    ```
-
 === "pip"
 
     ```bash
-    pip install safeai[vault]       # HashiCorp Vault backend
-    pip install safeai[aws]         # AWS Secrets Manager backend
-    pip install safeai[mcp]         # MCP server for coding agents
-    pip install safeai[all]         # Everything
+    pip install "safeai-sdk[vault]"    # HashiCorp Vault backend
+    pip install "safeai-sdk[aws]"      # AWS Secrets Manager backend
+    pip install "safeai-sdk[mcp]"      # MCP server for coding agents
+    pip install "safeai-sdk[all]"      # Everything
+    ```
+
+=== "uv (fast)"
+
+    ```bash
+    uv pip install "safeai-sdk[vault]"    # HashiCorp Vault backend
+    uv pip install "safeai-sdk[aws]"      # AWS Secrets Manager backend
+    uv pip install "safeai-sdk[mcp]"      # MCP server for coding agents
+    uv pip install "safeai-sdk[all]"      # Everything
     ```
 
 <div class="cta" markdown>
