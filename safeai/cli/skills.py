@@ -18,7 +18,7 @@ from rich.table import Table
 
 console = Console()
 
-REGISTRY_URL = "https://raw.githubusercontent.com/enendufrankc/safeai/main/skills-registry.json"
+REGISTRY_URL = "https://raw.githubusercontent.com/safeai-sdk/safeai/main/skills-registry.json"
 LOCK_FILE = ".safeai/skills.json"
 SKILLS_DIR = ".safeai/skills"
 
@@ -62,7 +62,7 @@ def add_command(skill: str, config: str, project_path: str, force: bool) -> None
     EXAMPLES:
       safeai skills add langchain-adapter
       safeai skills add healthcare-policies
-      safeai skills add github:enendufrankc/safeai-skills/safeai-deploy
+      safeai skills add github:safeai-sdk/safeai/skills/safeai-deploy
       safeai skills add ./my-custom-skill
     """
     root = Path(project_path).resolve()

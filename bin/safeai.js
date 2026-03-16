@@ -37,7 +37,7 @@ FLAGS
 EXAMPLES
   npx safeai-sdk add langchain-adapter
   npx safeai-sdk add healthcare-policies
-  npx safeai-sdk add github:enendufrankc/safeai-skills/safeai-deploy
+  npx safeai-sdk add github:safeai-sdk/safeai/skills/safeai-deploy
   npx safeai-sdk add npm:safeai-skill-langchain
   npx safeai-sdk add ./my-custom-skill
   npx safeai-sdk remove langchain-adapter

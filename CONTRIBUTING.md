@@ -20,7 +20,7 @@ Thanks for your interest in contributing to SafeAI. Contributions are welcome.
 ### First time setup
 
 ```bash
-git clone https://github.com/enendufrankc/safeai.git
+git clone https://github.com/safeai-sdk/safeai.git
 cd safeai
 uv sync --extra dev --extra all
 ```
@@ -92,6 +92,8 @@ git commit -s -m "your message"
 By signing off, you certify compliance with the Developer Certificate of Origin:
 https://developercertificate.org/
 
+Unless explicitly agreed otherwise in writing, all accepted contributions are submitted under the same Apache-2.0 license used by this repository.
+
 ## 6) AI-assisted contribution policy
 
 AI tools are permitted with the following conditions:
@@ -135,4 +137,3 @@ SafeAI is maintained by volunteers. Response times may be longer during busy per
 ## 10) Code of conduct
 
 All participation must follow `CODE_OF_CONDUCT.md`.
-

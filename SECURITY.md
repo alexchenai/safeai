@@ -16,7 +16,7 @@ Until the first stable release, only the default branch (`main`) is considered s
 
 Preferred channels (in order):
 
-1. **GitHub Private Vulnerability Reporting** — use the [Security Advisories](https://github.com/enendufrankc/safeai/security/advisories) tab on this repository (preferred)
+1. **GitHub Private Vulnerability Reporting** — use the [Security Advisories](https://github.com/safeai-sdk/safeai/security/advisories) tab on this repository (preferred)
 2. **Email** — [safeai.security@proton.me](mailto:safeai.security@proton.me) for direct contact
 3. **Maintainer contact** — reach out to maintainers listed in [`MAINTAINERS.md`](docs/project/maintainers.md) if the above channels are unavailable
 
@@ -82,7 +82,7 @@ The following are generally out of scope unless they demonstrate a concrete boun
 
 Security fixes will be communicated through:
 
-- [GitHub Security Advisories](https://github.com/enendufrankc/safeai/security/advisories)
+- [GitHub Security Advisories](https://github.com/safeai-sdk/safeai/security/advisories)
 - Repository releases with `[SECURITY]` tag in the changelog
 - PyPI package updates
 

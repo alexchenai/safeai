@@ -6,27 +6,27 @@ Thanks for using SafeAI! Here's how to get help depending on your situation.
 
 ### 📖 Documentation
 
-Start with the [documentation site](https://enendufrankc.github.io/safeai/) — it covers installation, configuration, guides, integrations, and API reference across 60+ pages.
+Start with the [documentation site](https://safeai-sdk.github.io/safeai/) — it covers installation, configuration, guides, integrations, and API reference across 60+ pages.
 
 | Resource | Best For |
 |:---------|:---------|
-| [Getting Started](https://enendufrankc.github.io/safeai/getting-started/installation/) | First-time setup and quickstart |
-| [Guides](https://enendufrankc.github.io/safeai/guides/policy-engine/) | Deep dives on policies, contracts, identity, memory |
-| [Integrations](https://enendufrankc.github.io/safeai/integrations/langchain/) | LangChain, CrewAI, AutoGen, coding agents |
-| [CLI Reference](https://enendufrankc.github.io/safeai/cli/) | All CLI commands and flags |
-| [API Reference](https://enendufrankc.github.io/safeai/reference/safeai/) | Python SDK API documentation |
+| [Getting Started](https://safeai-sdk.github.io/safeai/getting-started/installation/) | First-time setup and quickstart |
+| [Guides](https://safeai-sdk.github.io/safeai/guides/policy-engine/) | Deep dives on policies, contracts, identity, memory |
+| [Integrations](https://safeai-sdk.github.io/safeai/integrations/langchain/) | LangChain, CrewAI, AutoGen, coding agents |
+| [CLI Reference](https://safeai-sdk.github.io/safeai/cli/) | All CLI commands and flags |
+| [API Reference](https://safeai-sdk.github.io/safeai/reference/safeai/) | Python SDK API documentation |
 
 ### 💬 Questions and Discussions
 
 For general questions, ideas, or community conversations:
 
-- **[GitHub Discussions](https://github.com/enendufrankc/safeai/discussions)** — Ask questions, share use cases, propose ideas
+- **[GitHub Discussions](https://github.com/safeai-sdk/safeai/discussions)** — Ask questions, share use cases, propose ideas
 
 Please search existing discussions before opening a new one.
 
 ### 🐛 Bug Reports
 
-Found a bug? Open an issue using the [bug report template](https://github.com/enendufrankc/safeai/issues/new?template=bug_report.yml).
+Found a bug? Open an issue using the [bug report template](https://github.com/safeai-sdk/safeai/issues/new?template=bug_report.yml).
 
 Include:
 - Steps to reproduce
@@ -36,7 +36,7 @@ Include:
 
 ### 💡 Feature Requests
 
-Have an idea? Open an issue using the [feature request template](https://github.com/enendufrankc/safeai/issues/new?template=feature_request.yml).
+Have an idea? Open an issue using the [feature request template](https://github.com/safeai-sdk/safeai/issues/new?template=feature_request.yml).
 
 Before requesting, check the [roadmap](docs/project/roadmap.md) and [vision](docs/project/vision.md) to see if it aligns with project direction.
 
@@ -62,4 +62,4 @@ We're an open-source project maintained by volunteers. Here's what to expect:
 
 Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up your development environment, run tests, and submit pull requests.
 
-Look for issues tagged [`good first issue`](https://github.com/enendufrankc/safeai/labels/good%20first%20issue) if you're new to the project.
+Look for issues tagged [`good first issue`](https://github.com/safeai-sdk/safeai/labels/good%20first%20issue) if you're new to the project.

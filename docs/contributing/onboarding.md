@@ -12,7 +12,7 @@ This playbook gets you from zero to your first merged contribution. Follow it st
 # Fork the repository on GitHub, then:
 git clone https://github.com/<your-username>/safeai.git
 cd safeai
-git remote add upstream https://github.com/enendufrankc/safeai.git
+git remote add upstream https://github.com/safeai-sdk/safeai.git
 ```
 
 ### 2. Install development dependencies
@@ -173,7 +173,7 @@ Looking for a quick win? Try one of these:
 3. **Improve an error message** to be more actionable.
 4. **Add a notebook example** demonstrating an existing feature.
 
-Look for issues labeled `good first issue` on the [issue tracker](https://github.com/enendufrankc/safeai/issues?q=label%3A%22good+first+issue%22).
+Look for issues labeled `good first issue` on the [issue tracker](https://github.com/safeai-sdk/safeai/issues?q=label%3A%22good+first+issue%22).
 
 !!! success "You are ready"
     Once your first PR is merged, you are officially a SafeAI contributor. Welcome to the project.

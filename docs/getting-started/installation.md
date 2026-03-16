@@ -72,7 +72,7 @@ To contribute or run tests locally, clone the repository and install with develo
 === "uv (recommended)"
 
     ```bash
-    git clone https://github.com/enendufrankc/safeai.git
+    git clone https://github.com/safeai-sdk/safeai.git
     cd safeai
     uv sync --extra dev --extra all
     ```
@@ -80,7 +80,7 @@ To contribute or run tests locally, clone the repository and install with develo
 === "pip"
 
     ```bash
-    git clone https://github.com/enendufrankc/safeai.git
+    git clone https://github.com/safeai-sdk/safeai.git
     cd safeai
     pip install -e ".[dev,all]"
     ```

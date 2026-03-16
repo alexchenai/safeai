@@ -1,8 +1,8 @@
 site_name: SafeAI
 site_description: Framework-agnostic runtime boundary enforcement for AI systems
-site_url: https://enendufrankc.github.io/safeai/
-repo_url: https://github.com/enendufrankc/safeai
-repo_name: enendufrankc/safeai
+site_url: https://safeai-sdk.github.io/safeai/
+repo_url: https://github.com/safeai-sdk/safeai
+repo_name: safeai-sdk/safeai
 edit_uri: edit/main/docs/
 
 theme:
@@ -91,7 +91,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/enendufrankc/safeai
+      link: https://github.com/safeai-sdk/safeai
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/safeai-sdk/
   generator: false

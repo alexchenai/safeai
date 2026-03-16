@@ -2,7 +2,7 @@
 
 SafeAI ships 11 Jupyter notebooks that demonstrate every major feature with runnable examples. Each notebook is self-contained and includes inline explanations alongside executable code.
 
-[:octicons-mark-github-16: Browse all notebooks on GitHub](https://github.com/enendufrankc/safeai/tree/main/notebook/){ .md-button .md-button--primary }
+[:octicons-mark-github-16: Browse all notebooks on GitHub](https://github.com/safeai-sdk/safeai/tree/main/notebook/){ .md-button .md-button--primary }
 
 ---
 
@@ -14,7 +14,7 @@ SafeAI ships 11 Jupyter notebooks that demonstrate every major feature with runn
 
 Demonstrates SafeAI scanning a live Gemini API call end-to-end with no prior configuration. Shows how boundary enforcement works transparently on real model traffic.
 
-[:octicons-file-code-16: `api_call_test.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/api_call_test.ipynb)
+[:octicons-file-code-16: `api_call_test.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/api_call_test.ipynb)
 
 ---
 
@@ -24,7 +24,7 @@ Demonstrates SafeAI scanning a live Gemini API call end-to-end with no prior con
 
 Walks through scanning structured data -- nested dictionaries, lists, and file content -- using `scan_structured_input` and `scan_file_input`. Covers field-level detection and enforcement on complex payloads.
 
-[:octicons-file-code-16: `structured_scanning.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/structured_scanning.ipynb)
+[:octicons-file-code-16: `structured_scanning.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/structured_scanning.ipynb)
 
 ---
 
@@ -34,7 +34,7 @@ Walks through scanning structured data -- nested dictionaries, lists, and file c
 
 Deep dive into the policy engine: writing rules, setting priorities, using hierarchical data tags (e.g., `personal` matching `personal.pii`), and hot-reloading policy files without restarting.
 
-[:octicons-file-code-16: `policy_engine.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/policy_engine.ipynb)
+[:octicons-file-code-16: `policy_engine.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/policy_engine.ipynb)
 
 ---
 
@@ -44,7 +44,7 @@ Deep dive into the policy engine: writing rules, setting priorities, using hiera
 
 Shows how to store and retrieve encrypted memory entries with schema validation, per-agent isolation, retention policies, and automatic expiry purge.
 
-[:octicons-file-code-16: `memory_controller.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/memory_controller.ipynb)
+[:octicons-file-code-16: `memory_controller.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/memory_controller.ipynb)
 
 ---
 
@@ -54,7 +54,7 @@ Shows how to store and retrieve encrypted memory entries with schema validation,
 
 Demonstrates defining tool contracts with input/output schemas, binding tools to agent identities with clearance tags, and filtering response fields based on agent permissions.
 
-[:octicons-file-code-16: `tool_interception.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/tool_interception.ipynb)
+[:octicons-file-code-16: `tool_interception.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/tool_interception.ipynb)
 
 ---
 
@@ -64,7 +64,7 @@ Demonstrates defining tool contracts with input/output schemas, binding tools to
 
 End-to-end walkthrough of the approval workflow: configuring `require_approval` policies, creating approval requests, listing pending requests, and approving or denying them programmatically.
 
-[:octicons-file-code-16: `approval_workflow.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/approval_workflow.ipynb)
+[:octicons-file-code-16: `approval_workflow.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/approval_workflow.ipynb)
 
 ---
 
@@ -74,7 +74,7 @@ End-to-end walkthrough of the approval workflow: configuring `require_approval` 
 
 Explores the audit log system: capturing every boundary decision, querying by boundary type, action, agent, time range, and retrieving full event detail by ID.
 
-[:octicons-file-code-16: `audit_logging.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/audit_logging.ipynb)
+[:octicons-file-code-16: `audit_logging.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/audit_logging.ipynb)
 
 ---
 
@@ -84,7 +84,7 @@ Explores the audit log system: capturing every boundary decision, querying by bo
 
 Demonstrates scanning and enforcing policies on messages exchanged between agents in multi-agent systems. Covers source/destination context and gateway-mode enforcement.
 
-[:octicons-file-code-16: `agent_messaging.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/agent_messaging.ipynb)
+[:octicons-file-code-16: `agent_messaging.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/agent_messaging.ipynb)
 
 ---
 
@@ -94,7 +94,7 @@ Demonstrates scanning and enforcing policies on messages exchanged between agent
 
 Shows how to issue capability tokens with fine-grained scopes and TTLs, resolve secrets through the token system, and audit secret access without exposing payloads.
 
-[:octicons-file-code-16: `capability_tokens.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/capability_tokens.ipynb)
+[:octicons-file-code-16: `capability_tokens.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/capability_tokens.ipynb)
 
 ---
 
@@ -104,7 +104,7 @@ Shows how to issue capability tokens with fine-grained scopes and TTLs, resolve 
 
 Walks through the hook adapter system: defining agent profiles, registering SafeAI as a pre-execution hook for coding agents, and processing tool calls through the boundary engine.
 
-[:octicons-file-code-16: `hook_adapter.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/hook_adapter.ipynb)
+[:octicons-file-code-16: `hook_adapter.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/hook_adapter.ipynb)
 
 ---
 
@@ -114,7 +114,7 @@ Walks through the hook adapter system: defining agent profiles, registering Safe
 
 Demonstrates running the SafeAI proxy server in-process using FastAPI's TestClient. Covers all major proxy endpoints: input scan, output guard, tool interception, memory, audit, and metrics.
 
-[:octicons-file-code-16: `proxy_server.ipynb`](https://github.com/enendufrankc/safeai/tree/main/notebook/proxy_server.ipynb)
+[:octicons-file-code-16: `proxy_server.ipynb`](https://github.com/safeai-sdk/safeai/tree/main/notebook/proxy_server.ipynb)
 
 ---
 

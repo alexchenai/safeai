@@ -71,10 +71,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://enendufrankc.github.io/safeai/"
-Repository = "https://github.com/enendufrankc/safeai"
-Documentation = "https://enendufrankc.github.io/safeai/"
-"Bug Tracker" = "https://github.com/enendufrankc/safeai/issues"
+Homepage = "https://safeai-sdk.github.io/safeai/"
+Repository = "https://github.com/safeai-sdk/safeai"
+Documentation = "https://safeai-sdk.github.io/safeai/"
+"Bug Tracker" = "https://github.com/safeai-sdk/safeai/issues"
 
 [project.scripts]
 safeai = "safeai.cli.main:cli"

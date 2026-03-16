@@ -14,7 +14,7 @@ import httpx
 from safeai.templates.models import CommunityIndex, TemplateMetadata
 
 _DEFAULT_INDEX_URL = (
-    "https://raw.githubusercontent.com/enendufrankc/safeai/main/"
+    "https://raw.githubusercontent.com/safeai-sdk/safeai/main/"
     "safeai/config/defaults/community_index.json"
 )
 _INSTALL_DIR = Path("~/.safeai/templates").expanduser()

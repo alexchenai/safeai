@@ -115,7 +115,7 @@ Expected:
 Only do this if you also want to build with SafeAI or validate the repository itself.
 
 ```bash
-git clone https://github.com/enendufrankc/safeai.git
+git clone https://github.com/safeai-sdk/safeai.git
 cd safeai
 
 python3.12 -m venv .venv

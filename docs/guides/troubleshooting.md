@@ -152,6 +152,6 @@ safeai mcp --config safeai.yaml
 
 ## Still stuck?
 
-- Search [existing issues](https://github.com/enendufrankc/safeai/issues)
-- Open a [bug report](https://github.com/enendufrankc/safeai/issues/new?template=bug_report.yml)
+- Search [existing issues](https://github.com/safeai-sdk/safeai/issues)
+- Open a [bug report](https://github.com/safeai-sdk/safeai/issues/new?template=bug_report.yml)
 - Review the [guides](../guides/policy-engine.md) for detailed walkthroughs

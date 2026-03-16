@@ -6,7 +6,7 @@
       "name": "safeai-deploy",
       "description": "Full SafeAI deployment automation \u2014 init, intelligence auto-config, and agent binding (Claude Code, Cursor, MCP). Includes local observability server.",
       "version": "0.8.1",
-      "source": "github:enendufrankc/safeai/skills/safeai-deploy",
+      "source": "github:safeai-sdk/safeai/skills/safeai-deploy",
       "tags": [
         "deploy",
         "setup",
@@ -16,26 +16,26 @@
         "observability"
       ],
       "category": "automation",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill safeai-deploy"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill safeai-deploy"
     },
     {
       "name": "langchain-adapter",
       "description": "LangChain tool wrapping adapter \u2014 enforces SafeAI input/output/action boundaries on all LangChain tools and chains. Includes a ready-to-use baseline policy template.",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/langchain-adapter",
+      "source": "github:safeai-sdk/safeai/skills/langchain-adapter",
       "tags": [
         "langchain",
         "adapter",
         "middleware"
       ],
       "category": "adapter",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill langchain-adapter"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill langchain-adapter"
     },
     {
       "name": "prompt-injection-shield",
       "description": "Detects and blocks prompt injection attacks \u2014 instruction overrides, role jailbreaks, system prompt extraction, indirect injection via tool output, and delimiter confusion.",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/prompt-injection-shield",
+      "source": "github:safeai-sdk/safeai/skills/prompt-injection-shield",
       "tags": [
         "prompt-injection",
         "jailbreak",
@@ -43,13 +43,13 @@
         "detector"
       ],
       "category": "detector",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill prompt-injection-shield"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill prompt-injection-shield"
     },
     {
       "name": "secrets-detector",
       "description": "Extended secrets and credentials detector \u2014 40+ patterns covering Anthropic, GitHub, Slack, Stripe, Twilio, JWT, GCP, Azure, SSH keys, DB connection strings, and more.",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/secrets-detector",
+      "source": "github:safeai-sdk/safeai/skills/secrets-detector",
       "tags": [
         "secrets",
         "detector",
@@ -57,13 +57,13 @@
         "credentials"
       ],
       "category": "detector",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill secrets-detector"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill secrets-detector"
     },
     {
       "name": "healthcare-policies",
       "description": "HIPAA-aligned policy set \u2014 blocks PHI (SSN, DOB, names, addresses) at all three boundaries and requires approval for clinical tool calls.",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/healthcare-policies",
+      "source": "github:safeai-sdk/safeai/skills/healthcare-policies",
       "tags": [
         "hipaa",
         "healthcare",
@@ -71,13 +71,13 @@
         "phi"
       ],
       "category": "policy",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill healthcare-policies"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill healthcare-policies"
     },
     {
       "name": "finance-policies",
       "description": "PCI-DSS aligned policy set \u2014 blocks PANs, CVVs, routing/account numbers and requires approval for payment tool calls (charge, refund, store-card).",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/finance-policies",
+      "source": "github:safeai-sdk/safeai/skills/finance-policies",
       "tags": [
         "pci-dss",
         "finance",
@@ -85,13 +85,13 @@
         "credit-card"
       ],
       "category": "policy",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill finance-policies"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill finance-policies"
     },
     {
       "name": "gdpr-policies",
       "description": "GDPR-aligned policy set \u2014 redacts PII from all outputs, blocks unconsented personal data on input, and requires approval for data transfers, deletions, and exports.",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/gdpr-policies",
+      "source": "github:safeai-sdk/safeai/skills/gdpr-policies",
       "tags": [
         "gdpr",
         "compliance",
@@ -100,7 +100,7 @@
         "privacy"
       ],
       "category": "policy",
-      "install_cmd": "npx skills add https://github.com/enendufrankc/safeai.git --skill gdpr-policies"
+      "install_cmd": "npx skills add https://github.com/safeai-sdk/safeai.git --skill gdpr-policies"
     },
     {
       "name": "crewai-adapter",

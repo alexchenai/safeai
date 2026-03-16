@@ -26,4 +26,4 @@ SafeAI has completed Phases 1–8 and is at **v0.9.1**.
 
 ## How to Influence the Roadmap
 
-Open a [feature request](https://github.com/enendufrankc/safeai/issues/new?template=feature_request.yml) or start a [discussion](https://github.com/enendufrankc/safeai/discussions) to share your use case.
+Open a [feature request](https://github.com/safeai-sdk/safeai/issues/new?template=feature_request.yml) or start a [discussion](https://github.com/safeai-sdk/safeai/discussions) to share your use case.

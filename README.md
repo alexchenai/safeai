@@ -1,19 +1,19 @@
 <!-- prettier-ignore -->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/enendufrankc/safeai/main/docs/assets/banner.png" alt="SafeAI Banner" width="100%" />
+<img src="https://raw.githubusercontent.com/safeai-sdk/safeai/main/docs/assets/banner.png" alt="SafeAI Banner" width="100%" />
 
 # SafeAI
 
 **Your AI agents are powerful. Are they safe?**
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/enendufrankc/safeai/quality.yml?style=flat-square&label=Build)](https://github.com/enendufrankc/safeai/actions)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/safeai-sdk/safeai/quality.yml?style=flat-square&label=Build)](https://github.com/safeai-sdk/safeai/actions)
 [![PyPI](https://img.shields.io/pypi/v/safeai-sdk?style=flat-square)](https://pypi.org/project/safeai-sdk/)
 ![Python](https://img.shields.io/badge/Python->=3.10-3776ab?style=flat-square&logo=python&logoColor=white)
-[![Documentation](https://img.shields.io/badge/Docs-enendufrankc.github.io-00e5c8?style=flat-square)](https://enendufrankc.github.io/safeai/)
+[![Documentation](https://img.shields.io/badge/Docs-safeai-sdk.github.io-00e5c8?style=flat-square)](https://safeai-sdk.github.io/safeai/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-green?style=flat-square)](LICENSE)
 
-[Why SafeAI](#the-problem) · [Quick Start](#quick-start) · [Features](#what-safeai-does) · [Integrations](#works-with-everything) · [Docs](https://enendufrankc.github.io/safeai/)
+[Why SafeAI](#the-problem) · [Quick Start](#quick-start) · [Features](#what-safeai-does) · [Integrations](#works-with-everything) · [Docs](https://safeai-sdk.github.io/safeai/)
 
 </div>
 
@@ -191,7 +191,7 @@ safeai observe agents                         # Agent observability
 ```
 
 > [!TIP]
-> Run `safeai --help` or see the full [CLI reference](https://enendufrankc.github.io/safeai/cli/) for all commands.
+> Run `safeai --help` or see the full [CLI reference](https://safeai-sdk.github.io/safeai/cli/) for all commands.
 
 ## Extend with Plugins
 
@@ -211,15 +211,15 @@ Built-in template packs: `finance`, `healthcare`, `support`.
 
 | Resource | Link |
 |:---|:---|
-| Getting started | [Installation](https://enendufrankc.github.io/safeai/getting-started/installation/) · [Quickstart](https://enendufrankc.github.io/safeai/getting-started/quickstart/) · [Configuration](https://enendufrankc.github.io/safeai/getting-started/configuration/) |
-| Guides | [Policy Engine](https://enendufrankc.github.io/safeai/guides/policy-engine/) · [Tool Contracts](https://enendufrankc.github.io/safeai/guides/tool-contracts/) · [Agent Identity](https://enendufrankc.github.io/safeai/guides/agent-identity/) · [Audit Logging](https://enendufrankc.github.io/safeai/guides/audit-logging/) |
-| Integrations | [LangChain](https://enendufrankc.github.io/safeai/integrations/langchain/) · [CrewAI](https://enendufrankc.github.io/safeai/integrations/crewai/) · [AutoGen](https://enendufrankc.github.io/safeai/integrations/autogen/) · [Coding Agents](https://enendufrankc.github.io/safeai/integrations/coding-agents/) |
-| Reference | [CLI](https://enendufrankc.github.io/safeai/cli/) · [API](https://enendufrankc.github.io/safeai/reference/safeai/) · [Architecture](https://enendufrankc.github.io/safeai/project/architecture/) |
+| Getting started | [Installation](https://safeai-sdk.github.io/safeai/getting-started/installation/) · [Quickstart](https://safeai-sdk.github.io/safeai/getting-started/quickstart/) · [Configuration](https://safeai-sdk.github.io/safeai/getting-started/configuration/) |
+| Guides | [Policy Engine](https://safeai-sdk.github.io/safeai/guides/policy-engine/) · [Tool Contracts](https://safeai-sdk.github.io/safeai/guides/tool-contracts/) · [Agent Identity](https://safeai-sdk.github.io/safeai/guides/agent-identity/) · [Audit Logging](https://safeai-sdk.github.io/safeai/guides/audit-logging/) |
+| Integrations | [LangChain](https://safeai-sdk.github.io/safeai/integrations/langchain/) · [CrewAI](https://safeai-sdk.github.io/safeai/integrations/crewai/) · [AutoGen](https://safeai-sdk.github.io/safeai/integrations/autogen/) · [Coding Agents](https://safeai-sdk.github.io/safeai/integrations/coding-agents/) |
+| Reference | [CLI](https://safeai-sdk.github.io/safeai/cli/) · [API](https://safeai-sdk.github.io/safeai/reference/safeai/) · [Architecture](https://safeai-sdk.github.io/safeai/project/architecture/) |
 
 ## Local Development
 
 ```bash
-git clone https://github.com/enendufrankc/safeai.git
+git clone https://github.com/safeai-sdk/safeai.git
 cd safeai
 pip install -e ".[dev,all]"
 ```
@@ -234,16 +234,25 @@ python -m pytest tests/ -v     # Test
 
 ## Get Help
 
-- 📖 [Documentation](https://enendufrankc.github.io/safeai/) — Guides, API reference, integration docs
-- 💬 [GitHub Discussions](https://github.com/enendufrankc/safeai/discussions) — Questions, ideas, community
-- 🐛 [Bug Reports](https://github.com/enendufrankc/safeai/issues/new?template=bug_report.yml) — Report issues
-- 💡 [Feature Requests](https://github.com/enendufrankc/safeai/issues/new?template=feature_request.yml) — Propose improvements
+- 📖 [Documentation](https://safeai-sdk.github.io/safeai/) — Guides, API reference, integration docs
+- 💬 [GitHub Discussions](https://github.com/safeai-sdk/safeai/discussions) — Questions, ideas, community
+- 🐛 [Bug Reports](https://github.com/safeai-sdk/safeai/issues/new?template=bug_report.yml) — Report issues
+- 💡 [Feature Requests](https://github.com/safeai-sdk/safeai/issues/new?template=feature_request.yml) — Propose improvements
 - 🔒 [Security](SECURITY.md) — Report vulnerabilities privately
 - 📋 [Support Guide](SUPPORT.md) — Full support channels and response times
 
+## Legal and Project Policies
+
+- [License](LICENSE)
+- [Privacy Notice](PRIVACY.md)
+- [Terms of Use](TERMS.md)
+- [Trademark Policy](TRADEMARKS.md)
+- [Security Policy](SECURITY.md)
+- [Legal Go-Live Checklist](LEGAL_GO_LIVE_CHECKLIST.md)
+
 ## Contributing
 
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) to get started, or browse issues tagged [`good first issue`](https://github.com/enendufrankc/safeai/labels/good%20first%20issue) for beginner-friendly tasks.
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) to get started, or browse issues tagged [`good first issue`](https://github.com/safeai-sdk/safeai/labels/good%20first%20issue) for beginner-friendly tasks.
 
 ## Sponsor
 

@@ -1,7 +1,7 @@
 version = 1
 SPDX-PackageName = "SafeAI"
 SPDX-PackageSupplier = "SafeAI Contributors"
-SPDX-PackageDownloadLocation = "https://github.com/enendufrankc/safeai"
+SPDX-PackageDownloadLocation = "https://github.com/safeai-sdk/safeai"
 
 [[annotations]]
 path = [".gitignore", ".github/CODEOWNERS"]

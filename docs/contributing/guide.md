@@ -111,6 +111,6 @@ Changes that touch boundary enforcement, policy evaluation, secret handling, enc
 
 ## Getting Help
 
-- Open a [GitHub Discussion](https://github.com/enendufrankc/safeai/discussions) for questions.
+- Open a [GitHub Discussion](https://github.com/safeai-sdk/safeai/discussions) for questions.
 - Tag `@maintainers` in your issue or PR if you need a review.
 - Check the [Onboarding Playbook](onboarding.md) for a structured first-contribution path.

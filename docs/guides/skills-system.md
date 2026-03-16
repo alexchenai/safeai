@@ -98,7 +98,7 @@ python -m safeai.cli.main skills search gdpr --project-path /path/to/project
 python -m safeai.cli.main skills search compliance --project-path /path/to/project
 ```
 
-The search command queries the [skills registry](https://github.com/enendufrankc/safeai) and returns matching skills with descriptions, versions, and tags. Search matches against skill names, descriptions, tags, and categories.
+The search command queries the [skills registry](https://github.com/safeai-sdk/safeai) and returns matching skills with descriptions, versions, and tags. Search matches against skill names, descriptions, tags, and categories.
 
 **Example output:**
 
@@ -218,7 +218,7 @@ The skills registry (`skills-registry.json`) is the central catalog of available
       "name": "prompt-injection-shield",
       "description": "Detects and blocks prompt injection attacks",
       "version": "1.0.0",
-      "source": "github:enendufrankc/safeai/skills/prompt-injection-shield",
+      "source": "github:safeai-sdk/safeai/skills/prompt-injection-shield",
       "tags": ["prompt-injection", "jailbreak", "security", "detector"],
       "category": "detector"
     }
@@ -249,7 +249,7 @@ The `skills-lock.json` file records the exact state of installed skills in your 
       "name": "prompt-injection-shield",
       "version": "1.0.0",
       "installed_at": "2026-03-14T10:30:00Z",
-      "source": "github:enendufrankc/safeai/skills/prompt-injection-shield"
+      "source": "github:safeai-sdk/safeai/skills/prompt-injection-shield"
     }
   ]
 }
@@ -331,7 +331,7 @@ policies:
 To share your skill with the community:
 
 1. Host the skill package in a GitHub repository
-2. Submit a pull request to the [SafeAI skills registry](https://github.com/enendufrankc/safeai)
+2. Submit a pull request to the [SafeAI skills registry](https://github.com/safeai-sdk/safeai)
 3. Once merged, the skill becomes available via `skills search` and `skills add`
 
 !!! tip "Local development"

@@ -5,13 +5,13 @@
   "keywords": ["safeai", "security", "ai", "agents", "zero-trust", "llm", "guardrails"],
   "author": "SafeAI Contributors",
   "license": "Apache-2.0",
-  "homepage": "https://enendufrankc.github.io/safeai/",
+  "homepage": "https://safeai-sdk.github.io/safeai/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/enendufrankc/safeai.git"
+    "url": "https://github.com/safeai-sdk/safeai.git"
   },
   "bugs": {
-    "url": "https://github.com/enendufrankc/safeai/issues"
+    "url": "https://github.com/safeai-sdk/safeai/issues"
   },
   "engines": {
     "node": ">=18"
