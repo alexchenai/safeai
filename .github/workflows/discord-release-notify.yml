@@ -1,0 +1,59 @@
+name: Discord Release Notify
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    name: Notify Discord Release Channel
+    runs-on: ubuntu-24.04
+    if: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL != '' }}
+    steps:
+      - name: Send release notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
+          REPO: ${{ github.repository }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_AUTHOR: ${{ github.event.release.author.login }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > /tmp/discord-release-payload.json
+          import json
+          import os
+
+          body = (os.environ.get("RELEASE_BODY") or "").strip()
+          if len(body) > 1500:
+              body = body[:1497] + "..."
+
+          payload = {
+              "embeds": [
+                  {
+                      "title": f"{os.environ.get('RELEASE_NAME') or os.environ['RELEASE_TAG']}",
+                      "url": os.environ["RELEASE_URL"],
+                      "description": body or "A new SafeAI release has been published.",
+                      "color": 5763719,
+                      "author": {
+                          "name": f"{os.environ['REPO']} release by @{os.environ['RELEASE_AUTHOR']}"
+                      },
+                      "fields": [
+                          {"name": "Repository", "value": os.environ["REPO"], "inline": True},
+                          {"name": "Tag", "value": os.environ["RELEASE_TAG"], "inline": True},
+                      ],
+                  }
+              ]
+          }
+
+          print(json.dumps(payload))
+          PY
+          curl -sS -X POST \
+            -H "Content-Type: application/json" \
+            --data @/tmp/discord-release-payload.json \
+            "$DISCORD_WEBHOOK_URL" >/dev/null

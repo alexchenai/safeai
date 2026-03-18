@@ -24,6 +24,7 @@ Maintainers are expected to:
 - Enforce security, compatibility, and testing standards.
 - Participate in release and incident-response workflows.
 - Keep ownership areas and renewal dates current in this file.
+- Maintain operational secrets and automation documented in [`operations.md`](operations.md).
 
 ## Renewal policy
 
@@ -34,4 +35,3 @@ Maintainers are expected to:
 ## Inactive / emeritus
 
 Use this section to track former maintainers for project continuity and attribution.
-

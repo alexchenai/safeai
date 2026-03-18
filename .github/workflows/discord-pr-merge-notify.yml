@@ -1,0 +1,62 @@
+name: Discord PR Merge Notify
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  notify:
+    name: Notify Discord Contributor Channel
+    runs-on: ubuntu-24.04
+    if: ${{ github.event.pull_request.merged == true && secrets.DISCORD_CONTRIBUTORS_WEBHOOK_URL != '' }}
+    steps:
+      - name: Send merged pull request notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_CONTRIBUTORS_WEBHOOK_URL }}
+          REPO: ${{ github.repository }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_MERGED_BY: ${{ github.event.pull_request.merged_by.login }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > /tmp/discord-pr-payload.json
+          import json
+          import os
+
+          body = (os.environ.get("PR_BODY") or "").strip()
+          if len(body) > 1000:
+              body = body[:997] + "..."
+
+          payload = {
+              "embeds": [
+                  {
+                      "title": f"PR #{os.environ['PR_NUMBER']} merged: {os.environ['PR_TITLE']}",
+                      "url": os.environ["PR_URL"],
+                      "description": body or "A pull request was merged into the default branch.",
+                      "color": 5763719,
+                      "fields": [
+                          {"name": "Repository", "value": os.environ["REPO"], "inline": True},
+                          {"name": "Base Branch", "value": os.environ["BASE_REF"], "inline": True},
+                          {"name": "Author", "value": f"@{os.environ['PR_AUTHOR']}", "inline": True},
+                          {"name": "Merged By", "value": f"@{os.environ['PR_MERGED_BY']}", "inline": True},
+                      ],
+                  }
+              ]
+          }
+
+          print(json.dumps(payload))
+          PY
+          curl -sS -X POST \
+            -H "Content-Type: application/json" \
+            --data @/tmp/discord-pr-payload.json \
+            "$DISCORD_WEBHOOK_URL" >/dev/null

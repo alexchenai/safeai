@@ -1,0 +1,319 @@
+guild:
+  name: Safeai SDK
+  description: Open-source runtime security for AI agents, copilots, and AI infrastructure.
+  verification_level: 2
+  default_message_notifications: 1
+  explicit_content_filter: 2
+  preferred_locale: en-US
+
+roles:
+  - name: Admin
+    color: 15105570
+    permissions:
+      - administrator
+    hoist: true
+    mentionable: false
+
+  - name: Moderator
+    color: 16098851
+    permissions:
+      - view_channel
+      - send_messages
+      - read_message_history
+      - manage_messages
+      - moderate_members
+      - kick_members
+      - ban_members
+      - manage_threads
+    hoist: true
+    mentionable: false
+
+  - name: Maintainer
+    color: 5793266
+    permissions:
+      - view_channel
+      - send_messages
+      - read_message_history
+      - manage_threads
+      - create_public_threads
+      - create_private_threads
+      - use_application_commands
+    hoist: true
+    mentionable: true
+
+  - name: Contributor
+    color: 3447003
+    permissions:
+      - view_channel
+      - send_messages
+      - read_message_history
+      - create_public_threads
+      - send_messages_in_threads
+      - use_application_commands
+    hoist: false
+    mentionable: true
+
+  - name: Security Researcher
+    color: 15158332
+    permissions:
+      - view_channel
+      - send_messages
+      - read_message_history
+      - create_public_threads
+      - send_messages_in_threads
+    hoist: false
+    mentionable: true
+
+  - name: Builder
+    color: 10181046
+    permissions:
+      - view_channel
+      - send_messages
+      - read_message_history
+      - create_public_threads
+      - send_messages_in_threads
+    hoist: false
+    mentionable: true
+
+  - name: Community
+    color: 0
+    permissions:
+      - view_channel
+      - send_messages
+      - read_message_history
+      - add_reactions
+      - attach_files
+      - embed_links
+      - create_public_threads
+      - send_messages_in_threads
+      - use_application_commands
+    hoist: false
+    mentionable: false
+
+categories:
+  - name: Start Here
+    position: 0
+
+  - name: Community
+    position: 1
+
+  - name: Support
+    position: 2
+
+  - name: Product
+    position: 3
+
+  - name: Open Source
+    position: 4
+
+  - name: Moderation
+    position: 5
+
+channels:
+  - name: start-here
+    type: text
+    category: Start Here
+    topic: Welcome to Safeai SDK. Start here for setup, docs, contribution paths, and community orientation.
+    position: 0
+    permission_overwrites:
+      - target: "@everyone"
+        allow: [view_channel, read_message_history]
+        deny: [send_messages]
+
+  - name: rules
+    type: text
+    category: Start Here
+    topic: Community rules, moderation expectations, and private security reporting guidance.
+    position: 1
+    permission_overwrites:
+      - target: "@everyone"
+        allow: [view_channel, read_message_history]
+        deny: [send_messages]
+
+  - name: announcements
+    type: announcement
+    category: Start Here
+    topic: Releases, major milestones, ecosystem updates, and important project news.
+    position: 2
+    permission_overwrites:
+      - target: "@everyone"
+        allow: [view_channel, read_message_history]
+        deny: [send_messages]
+
+  - name: release-notes
+    type: text
+    category: Start Here
+    topic: Changelog drops, release notes, and migration callouts.
+    position: 3
+    permission_overwrites:
+      - target: "@everyone"
+        allow: [view_channel, read_message_history]
+        deny: [send_messages]
+
+  - name: how-to-contribute
+    type: text
+    category: Start Here
+    topic: How to contribute code, docs, integrations, and security research to Safeai SDK.
+    position: 4
+    permission_overwrites:
+      - target: "@everyone"
+        allow: [view_channel, read_message_history]
+        deny: [send_messages]
+
+  - name: introductions
+    type: text
+    category: Community
+    topic: Say hello and share what you are building with Safeai SDK.
+    position: 0
+
+  - name: general
+    type: text
+    category: Community
+    topic: General project discussion, questions, and community chat.
+    position: 1
+
+  - name: docs-and-learning
+    type: text
+    category: Community
+    topic: Docs feedback, tutorials, learning resources, and onboarding help.
+    position: 2
+
+  - name: showcase
+    type: text
+    category: Community
+    topic: Share demos, integrations, screenshots, benchmarks, and launches.
+    position: 3
+
+  - name: ecosystem
+    type: text
+    category: Community
+    topic: Discuss frameworks, agent tooling, MCP clients, and ecosystem integrations around Safeai SDK.
+    position: 4
+
+  - name: help-installation
+    type: forum
+    category: Support
+    topic: Installation, local setup, environment issues, and first-run troubleshooting.
+    position: 0
+    available_tags:
+      - name: Python
+      - name: MCP
+      - name: Docker
+      - name: Windows
+      - name: macOS
+      - name: Linux
+
+  - name: help-integrations
+    type: forum
+    category: Support
+    topic: Framework and product integration help for LangChain, CrewAI, AutoGen, MCP, and coding agents.
+    position: 1
+    available_tags:
+      - name: LangChain
+      - name: CrewAI
+      - name: AutoGen
+      - name: MCP
+      - name: Claude Code
+      - name: Cursor
+
+  - name: help-policies-and-security
+    type: forum
+    category: Support
+    topic: Questions about policies, detectors, contracts, approvals, audit logging, and runtime security behavior.
+    position: 2
+    available_tags:
+      - name: Policies
+      - name: Contracts
+      - name: Approvals
+      - name: Audit
+      - name: Dashboard
+      - name: Secrets
+
+  - name: bug-reports
+    type: forum
+    category: Product
+    topic: Community bug reports. Do not post vulnerabilities or leaked credentials here.
+    position: 0
+    available_tags:
+      - name: CLI
+      - name: SDK
+      - name: Dashboard
+      - name: Policies
+      - name: Integrations
+
+  - name: feature-requests
+    type: forum
+    category: Product
+    topic: Product requests, roadmap ideas, RFC-style proposals, and community voting.
+    position: 1
+    available_tags:
+      - name: Dashboard
+      - name: SDK
+      - name: Policies
+      - name: Integrations
+      - name: Docs
+      - name: Observability
+
+  - name: security-discussion
+    type: text
+    category: Product
+    topic: Public security discussion only. Vulnerabilities should use the private reporting process in SECURITY.md.
+    position: 2
+
+  - name: roadmap-and-rfcs
+    type: text
+    category: Product
+    topic: Public discussion around roadmap priorities, architecture tradeoffs, and RFCs.
+    position: 3
+
+  - name: contributors
+    type: text
+    category: Open Source
+    topic: Coordination for contributors, maintainers, and regular open-source contributors.
+    position: 0
+
+  - name: architecture
+    type: text
+    category: Open Source
+    topic: Architecture, policy model, and system design discussion.
+    position: 1
+
+  - name: good-first-issues
+    type: text
+    category: Open Source
+    topic: Beginner-friendly contribution opportunities and onboarding pointers.
+    position: 2
+
+  - name: working-group-security
+    type: text
+    category: Open Source
+    topic: Public collaboration on security research, detection logic, and hardening ideas.
+    position: 3
+
+  - name: maintainers-private
+    type: text
+    category: Moderation
+    topic: Private maintainer coordination.
+    position: 0
+    permission_overwrites:
+      - target: "@everyone"
+        deny: [view_channel]
+      - target: Admin
+        allow: [view_channel, send_messages, read_message_history]
+      - target: Moderator
+        allow: [view_channel, send_messages, read_message_history]
+      - target: Maintainer
+        allow: [view_channel, send_messages, read_message_history]
+
+  - name: mod-log
+    type: text
+    category: Moderation
+    topic: Private moderation and incident log.
+    position: 1
+    permission_overwrites:
+      - target: "@everyone"
+        deny: [view_channel]
+      - target: Admin
+        allow: [view_channel, send_messages, read_message_history]
+      - target: Moderator
+        allow: [view_channel, send_messages, read_message_history]

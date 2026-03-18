@@ -1618,7 +1618,17 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
       prev.innerHTML=html;
 
       /* JSON tab */
-      $("detail-json").innerHTML='<div style="margin-bottom:8px;display:flex;gap:8px;"><button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.textContent).then(()=>this.textContent=\'Copied!\')">Copy</button></div><pre class="json">'+esc(JSON.stringify(e,null,2))+'</pre>';
+      $("detail-json").innerHTML='<div style="margin-bottom:8px;display:flex;gap:8px;"><button class="btn btn-secondary btn-sm" id="detail-copy-btn">Copy</button></div><pre class="json">'+esc(JSON.stringify(e,null,2))+'</pre>';
+      const copyBtn=$("detail-copy-btn");
+      if(copyBtn){
+        copyBtn.addEventListener("click",()=>{
+          const jsonPre=$("detail-json").querySelector("pre");
+          if(!jsonPre)return;
+          navigator.clipboard.writeText(jsonPre.textContent).then(()=>{
+            copyBtn.textContent="Copied!";
+          }).catch(()=>{});
+        });
+      }
 
       /* Metadata */
       $("detail-metadata").textContent=JSON.stringify(e.metadata||{},null,2);
