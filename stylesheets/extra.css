@@ -1,0 +1,1152 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — bold, distinctive dark palette
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --safeai-bg: #06060e;
+  --safeai-surface: #0c0c1a;
+  --safeai-surface-2: #111126;
+  --safeai-surface-3: #171732;
+
+  /* Borders */
+  --safeai-border: rgba(255, 255, 255, 0.08);
+  --safeai-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --safeai-text: #f0f0f5;
+  --safeai-text-muted: #9a9ab0;
+  --safeai-text-faint: #5e5e76;
+
+  /* Accent — electric cyan/teal with warm orange secondary */
+  --safeai-accent: #00e5c8;
+  --safeai-accent-soft: rgba(0, 229, 200, 0.12);
+  --safeai-accent-glow: rgba(0, 229, 200, 0.25);
+  --safeai-accent-secondary: #ff6b35;
+  --safeai-success: #00e5c8;
+
+  /* Gradients */
+  --safeai-gradient-hero: linear-gradient(135deg, rgba(0, 229, 200, 0.08) 0%, rgba(255, 107, 53, 0.06) 50%, rgba(0, 229, 200, 0.04) 100%);
+  --safeai-gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+  --safeai-gradient-accent: linear-gradient(135deg, #00e5c8, #00b4d8);
+
+  /* Effects */
+  --safeai-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+  --safeai-shadow-glow: 0 0 40px rgba(0, 229, 200, 0.08);
+  --safeai-focus-ring: 0 0 0 2px var(--safeai-bg), 0 0 0 4px var(--safeai-accent);
+  --safeai-transition-speed: 0.25s;
+
+  /* Inline code */
+  --safeai-code-bg: rgba(255, 255, 255, 0.08);
+  --safeai-code-fg: #00e5c8;
+
+  /* Admonition palettes */
+  --safeai-admon-note-bg: rgba(0, 180, 216, 0.1);
+  --safeai-admon-note-border: rgba(0, 180, 216, 0.35);
+  --safeai-admon-tip-bg: rgba(0, 229, 200, 0.08);
+  --safeai-admon-tip-border: rgba(0, 229, 200, 0.3);
+  --safeai-admon-warning-bg: rgba(255, 107, 53, 0.1);
+  --safeai-admon-warning-border: rgba(255, 107, 53, 0.4);
+  --safeai-admon-danger-bg: rgba(255, 59, 59, 0.1);
+  --safeai-admon-danger-border: rgba(255, 59, 59, 0.4);
+
+  /* Sidebar nav active */
+  --safeai-nav-active-bg: rgba(0, 229, 200, 0.06);
+
+  /* Material overrides */
+  --md-default-bg-color: var(--safeai-bg);
+  --md-default-fg-color: var(--safeai-text);
+  --md-default-fg-color--light: var(--safeai-text-muted);
+  --md-default-fg-color--lighter: var(--safeai-text-faint);
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.04);
+  --md-primary-fg-color: var(--safeai-bg);
+  --md-primary-bg-color: var(--safeai-text);
+  --md-accent-fg-color: var(--safeai-accent);
+  --md-typeset-a-color: var(--safeai-accent);
+  --md-code-bg-color: var(--safeai-surface);
+  --md-code-fg-color: var(--safeai-text);
+  --md-footer-bg-color: var(--safeai-bg);
+  --md-footer-fg-color: var(--safeai-text-muted);
+}
+
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --md-default-bg-color: var(--safeai-bg);
+  --md-default-fg-color: var(--safeai-text);
+  --md-default-fg-color--light: var(--safeai-text-muted);
+  --md-default-fg-color--lighter: var(--safeai-text-faint);
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.04);
+  --md-primary-fg-color: var(--safeai-bg);
+  --md-primary-bg-color: var(--safeai-text);
+  --md-accent-fg-color: var(--safeai-accent);
+  --md-typeset-a-color: var(--safeai-accent);
+  --md-code-bg-color: var(--safeai-surface);
+  --md-code-fg-color: var(--safeai-text);
+  --md-footer-bg-color: var(--safeai-bg);
+  --md-footer-fg-color: var(--safeai-text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Base & scrolling
+   --------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: rgba(0, 229, 200, 0.15);
+  touch-action: manipulation;
+}
+
+html,
+body,
+[data-md-color-scheme="slate"] {
+  background: var(--safeai-bg);
+}
+
+::selection {
+  background: var(--safeai-accent-soft);
+  color: var(--safeai-text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Typography — Outfit (display) + Space Grotesk (body) + JetBrains Mono (code)
+   --------------------------------------------------------------------------- */
+body,
+.md-typeset {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+kbd,
+pre,
+.md-typeset code,
+.md-typeset pre,
+.section-kicker,
+.eyebrow,
+.hero-command code {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   Layout — spacious, 1472px max
+   --------------------------------------------------------------------------- */
+.md-grid {
+  max-width: 1472px;
+}
+
+.md-header,
+.md-tabs,
+.md-sidebar,
+.md-search__form,
+.md-search__input,
+.md-main,
+.md-footer {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Header — frosted glass with accent border
+   --------------------------------------------------------------------------- */
+.md-header {
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(6, 6, 14, 0.88);
+  border-bottom: 1px solid rgba(0, 229, 200, 0.1);
+}
+
+/* Breakout logo pattern — keep oversized logo visible */
+.md-header__button.md-logo img {
+  width: auto;
+  height: 5rem;
+  object-fit: contain;
+  position: relative;
+  z-index: 10;
+}
+
+.md-header__button.md-logo {
+  overflow: visible;
+}
+
+.md-header__inner {
+  overflow: visible;
+}
+
+.md-header {
+  overflow: visible;
+  z-index: 4;
+}
+
+.md-tabs {
+  border-bottom: 1px solid rgba(0, 229, 200, 0.06);
+  background: rgba(6, 6, 14, 0.7);
+}
+
+.md-tabs__link,
+.md-header__topic,
+.md-search__input,
+.md-search-result__title {
+  color: var(--safeai-text-muted);
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover,
+.md-search-result__title:hover {
+  color: var(--safeai-text);
+}
+
+.md-main__inner {
+  margin-top: 0;
+}
+
+.md-content__inner {
+  padding-bottom: 3.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar navigation — ~267px, 14px, smooth transitions
+   --------------------------------------------------------------------------- */
+.md-sidebar {
+  width: 267px;
+}
+
+.md-sidebar--secondary {
+  width: 264px;
+}
+
+.md-nav__link {
+  font-size: 0.875rem;
+  color: var(--safeai-text-muted);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition:
+    color var(--safeai-transition-speed) ease,
+    background-color var(--safeai-transition-speed) ease;
+}
+
+.md-nav__link:hover {
+  color: var(--safeai-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.md-nav__item .md-nav__link--active {
+  color: var(--safeai-text);
+  background: var(--safeai-nav-active-bg);
+  font-weight: 500;
+}
+
+.md-nav--primary .md-nav__title,
+.md-nav--secondary .md-nav__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--safeai-text-faint);
+}
+
+.md-nav__item .md-nav__link {
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+}
+
+/* TOC (right sidebar) */
+.md-nav--secondary .md-nav__link {
+  font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Headings — tight tracking, white
+   --------------------------------------------------------------------------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--safeai-text);
+  text-wrap: balance;
+}
+
+.md-typeset h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+}
+
+.md-typeset h2 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+
+.md-typeset h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.md-typeset h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+
+/* ---------------------------------------------------------------------------
+   Body text — muted gray
+   --------------------------------------------------------------------------- */
+.md-typeset p,
+.md-typeset li,
+.md-typeset td {
+  color: var(--safeai-text-muted);
+  line-height: 1.65;
+}
+
+.md-typeset strong,
+.md-typeset b,
+.md-typeset th {
+  color: var(--safeai-text);
+}
+
+.md-typeset hr {
+  border-bottom: 1px solid rgba(0, 229, 200, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   Links
+   --------------------------------------------------------------------------- */
+.md-typeset a {
+  color: var(--safeai-accent);
+  text-decoration: none;
+  transition: color var(--safeai-transition-speed) ease;
+}
+
+.md-typeset a:hover {
+  color: #33ecd5;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero section — dramatic, animated, with glow effects
+   --------------------------------------------------------------------------- */
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(0, 229, 200, 0.06), inset 0 1px 0 rgba(0, 229, 200, 0.08); }
+  50% { box-shadow: 0 0 50px rgba(0, 229, 200, 0.12), inset 0 1px 0 rgba(0, 229, 200, 0.15); }
+}
+
+@keyframes accentPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.md-typeset .hero {
+  text-align: center;
+  padding: 4rem 0 2.5rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.md-typeset .hero::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 229, 200, 0.06) 0%, rgba(0, 180, 216, 0.03) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.md-typeset .hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.md-typeset .hero-shell {
+  display: inline-flex;
+  width: min(100%, 46rem);
+  justify-content: center;
+  margin-bottom: 2rem;
+  padding: 1.8rem 1.6rem;
+  border: 1px solid rgba(0, 229, 200, 0.15);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(0, 229, 200, 0.04) 0%, var(--safeai-surface) 100%);
+  box-shadow: var(--safeai-shadow);
+  overflow-x: auto;
+  animation: heroFadeUp 0.8s ease-out, heroGlow 4s ease-in-out infinite;
+  animation-delay: 0s, 0.8s;
+}
+
+.md-typeset .hero-ascii {
+  margin: 0;
+  font-size: clamp(0.48rem, 1.45vw, 0.92rem);
+  line-height: 1.18;
+  letter-spacing: -0.08em;
+  color: var(--safeai-accent);
+  background: transparent;
+  text-shadow: 0 0 20px rgba(0, 229, 200, 0.3);
+}
+
+.md-typeset .eyebrow {
+  margin: 0;
+  color: var(--safeai-accent);
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  font-family: "JetBrains Mono", monospace;
+  animation: heroFadeUp 0.8s ease-out 0.15s both, accentPulse 3s ease-in-out infinite;
+}
+
+.md-typeset .hero h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  animation: heroFadeUp 0.8s ease-out 0.2s both;
+}
+
+.md-typeset .hero .tagline {
+  max-width: 50rem;
+  margin: 0 auto 2rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  line-height: 1.6;
+  color: var(--safeai-text-muted);
+  animation: heroFadeUp 0.8s ease-out 0.3s both;
+}
+
+.md-typeset .hero-command {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.4rem;
+  border: 1px solid rgba(0, 229, 200, 0.12);
+  border-radius: 16px;
+  background: var(--safeai-surface);
+  overflow-x: auto;
+  animation: heroFadeUp 0.8s ease-out 0.4s both;
+}
+
+.md-typeset .hero-command code {
+  color: var(--safeai-accent);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Badges
+   --------------------------------------------------------------------------- */
+.md-typeset .badges {
+  text-align: center;
+  margin: 0 auto 2.5rem;
+}
+
+.md-typeset .badges img {
+  margin: 0.2rem 0.25rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Section headers — with accent line
+   --------------------------------------------------------------------------- */
+.md-typeset .section-header {
+  margin: 4rem 0 1.8rem;
+  text-align: left;
+}
+
+.md-typeset .section-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--safeai-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.md-typeset .section-header h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Code blocks — rounded-2xl (16px), border rgb(79,93,115)
+   --------------------------------------------------------------------------- */
+.md-typeset .quickstart-block,
+.md-typeset .compat-table,
+.md-typeset pre,
+.md-typeset table:not([class]) {
+  border: 1px solid var(--safeai-border);
+  border-radius: 18px;
+  background: var(--safeai-surface);
+  box-shadow: none;
+}
+
+.md-typeset .quickstart-block {
+  padding: 1.4rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.md-typeset .quickstart-block > p:first-child {
+  margin-top: 0;
+}
+
+.md-typeset pre {
+  padding: 1.1rem 1.25rem;
+}
+
+.md-typeset pre > code {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+/* Inline code — green on dark */
+.md-typeset code {
+  background: var(--safeai-code-bg);
+  color: var(--safeai-code-fg);
+  font-size: 0.765rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 400;
+}
+
+/* Reset inline-code styles inside code blocks */
+.md-typeset pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   CTA buttons — accent-colored primary, glass secondary
+   --------------------------------------------------------------------------- */
+.md-typeset .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: flex-start;
+  margin: 2rem 0 2.5rem;
+}
+
+.md-typeset .cta a.md-button {
+  margin: 0;
+  min-height: 2.8rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--safeai-border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--safeai-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  text-transform: none;
+  transition:
+    border-color var(--safeai-transition-speed) ease,
+    background var(--safeai-transition-speed) ease,
+    transform var(--safeai-transition-speed) ease,
+    box-shadow var(--safeai-transition-speed) ease;
+}
+
+.md-typeset .cta a.md-button:hover {
+  border-color: rgba(0, 229, 200, 0.3);
+  background: rgba(0, 229, 200, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 229, 200, 0.08);
+}
+
+.md-typeset .md-button--primary {
+  background: var(--safeai-accent) !important;
+  border-color: var(--safeai-accent) !important;
+  color: var(--safeai-bg) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 20px rgba(0, 229, 200, 0.15);
+}
+
+.md-typeset .md-button--primary:hover {
+  background: #33ecd5 !important;
+  border-color: #33ecd5 !important;
+  box-shadow: 0 0 30px rgba(0, 229, 200, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------------------
+   Feature grid & cards — glass morphism with glow on hover
+   --------------------------------------------------------------------------- */
+.md-typeset .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin: 1.8rem 0 0;
+}
+
+.md-typeset .feature-card {
+  min-height: 100%;
+  padding: 1.4rem 1.35rem;
+  border: 1px solid var(--safeai-border);
+  border-radius: 18px;
+  background: var(--safeai-gradient-card);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--safeai-transition-speed) ease,
+    border-color var(--safeai-transition-speed) ease,
+    background var(--safeai-transition-speed) ease,
+    box-shadow 0.3s ease;
+}
+
+.md-typeset .feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 200, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.md-typeset .feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 200, 0.2);
+  background: rgba(0, 229, 200, 0.03);
+  box-shadow: 0 8px 32px rgba(0, 229, 200, 0.06);
+}
+
+.md-typeset .feature-card:hover::before {
+  opacity: 1;
+}
+
+.md-typeset .feature-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.md-typeset .feature-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------------------
+   Tables
+   --------------------------------------------------------------------------- */
+.md-typeset .compat-table {
+  padding: 0.8rem;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+
+.md-typeset table:not([class]) th {
+  color: var(--safeai-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.md-typeset table:not([class]) td {
+  color: var(--safeai-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Architecture link
+   --------------------------------------------------------------------------- */
+.md-typeset .architecture-link {
+  display: inline-flex;
+  margin-top: 0.25rem;
+  color: var(--safeai-accent);
+  text-decoration: none;
+}
+
+.md-typeset .architecture-link:hover {
+  color: #33ecd5;
+}
+
+.md-typeset .md-typeset__table {
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Tabbed content
+   --------------------------------------------------------------------------- */
+.md-typeset .tabbed-set {
+  border: 1px solid var(--safeai-border);
+  border-radius: 18px;
+  background: var(--safeai-surface);
+  overflow: hidden;
+}
+
+.md-typeset .tabbed-labels > label {
+  color: var(--safeai-text-muted);
+  transition: color var(--safeai-transition-speed) ease;
+}
+
+.md-typeset .tabbed-labels > label:hover,
+.md-typeset .tabbed-set input:checked + label {
+  color: var(--safeai-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Admonitions — colored backgrounds per type, 16px radius
+   --------------------------------------------------------------------------- */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--safeai-border);
+  border-radius: 18px;
+  background: var(--safeai-surface);
+  overflow: hidden;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Note / info — purple */
+.md-typeset .admonition.note,
+.md-typeset .admonition.info,
+.md-typeset .admonition.abstract,
+.md-typeset details.note,
+.md-typeset details.info {
+  background: var(--safeai-admon-note-bg);
+  border-color: var(--safeai-admon-note-border);
+}
+
+/* Tip / success — green */
+.md-typeset .admonition.tip,
+.md-typeset .admonition.success,
+.md-typeset .admonition.check,
+.md-typeset .admonition.done,
+.md-typeset details.tip,
+.md-typeset details.success {
+  background: var(--safeai-admon-tip-bg);
+  border-color: var(--safeai-admon-tip-border);
+}
+
+/* Warning / caution — amber */
+.md-typeset .admonition.warning,
+.md-typeset .admonition.caution,
+.md-typeset .admonition.attention,
+.md-typeset details.warning,
+.md-typeset details.caution {
+  background: var(--safeai-admon-warning-bg);
+  border-color: var(--safeai-admon-warning-border);
+}
+
+/* Danger / failure / bug — red */
+.md-typeset .admonition.danger,
+.md-typeset .admonition.failure,
+.md-typeset .admonition.bug,
+.md-typeset .admonition.error,
+.md-typeset details.danger,
+.md-typeset details.failure {
+  background: var(--safeai-admon-danger-bg);
+  border-color: var(--safeai-admon-danger-border);
+}
+
+/* Example / question — subtle default */
+.md-typeset .admonition.example,
+.md-typeset .admonition.question,
+.md-typeset .admonition.quote,
+.md-typeset details.example,
+.md-typeset details.question {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--safeai-border);
+}
+
+/* ---------------------------------------------------------------------------
+   Search
+   --------------------------------------------------------------------------- */
+.md-search__form {
+  border: 1px solid var(--safeai-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.md-search-result,
+.md-search-result__meta {
+  color: var(--safeai-text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Back-to-top
+   --------------------------------------------------------------------------- */
+.md-top {
+  background: var(--safeai-surface-2);
+  border: 1px solid var(--safeai-border);
+  border-radius: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   Problem/Solution narrative blocks
+   --------------------------------------------------------------------------- */
+.md-typeset .problem-block {
+  padding: 2rem 2rem;
+  border: 1px solid var(--safeai-admon-danger-border);
+  border-radius: 20px;
+  background: var(--safeai-admon-danger-bg);
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.md-typeset .problem-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 59, 59, 0.5), transparent);
+}
+
+.md-typeset .problem-block h3 {
+  color: #ff6b6b;
+  margin-top: 0;
+}
+
+.md-typeset .solution-block {
+  padding: 2rem 2rem;
+  border: 1px solid rgba(0, 229, 200, 0.2);
+  border-radius: 20px;
+  background: rgba(0, 229, 200, 0.04);
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.md-typeset .solution-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 200, 0.5), transparent);
+}
+
+.md-typeset .solution-block h3 {
+  color: var(--safeai-accent);
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Stats / social proof row
+   --------------------------------------------------------------------------- */
+.md-typeset .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.md-typeset .stat-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--safeai-border);
+  border-radius: 18px;
+  background: var(--safeai-gradient-card);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.md-typeset .stat-card:hover {
+  border-color: rgba(0, 229, 200, 0.15);
+  transform: translateY(-2px);
+}
+
+.md-typeset .stat-number {
+  display: block;
+  font-family: "Outfit", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--safeai-accent);
+  line-height: 1.1;
+}
+
+.md-typeset .stat-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--safeai-text-muted);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   Scenario / use-case cards
+   --------------------------------------------------------------------------- */
+.md-typeset .scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.md-typeset .scenario-card {
+  padding: 1.6rem 1.5rem;
+  border: 1px solid var(--safeai-border);
+  border-radius: 20px;
+  background: var(--safeai-gradient-card);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.md-typeset .scenario-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 200, 0.15), transparent);
+}
+
+.md-typeset .scenario-card:hover {
+  border-color: rgba(0, 229, 200, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.md-typeset .scenario-card h4 {
+  margin: 0 0 0.5rem;
+  font-family: "Outfit", sans-serif;
+  font-size: 1.1rem;
+  color: var(--safeai-text);
+}
+
+.md-typeset .scenario-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.md-typeset .scenario-emoji {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Accent text utility
+   --------------------------------------------------------------------------- */
+.md-typeset .text-accent {
+  color: var(--safeai-accent);
+}
+
+.md-typeset .text-danger {
+  color: #ff6b6b;
+}
+
+.md-typeset .text-warning {
+  color: var(--safeai-accent-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------- */
+@media screen and (max-width: 76.2344em) {
+  .md-typeset .hero {
+    padding-top: 1.5rem;
+  }
+
+  .md-sidebar {
+    width: 242px;
+  }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .hero-shell {
+    padding: 1rem 0.8rem;
+  }
+
+  .md-typeset .hero-command {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .md-typeset .cta {
+    justify-content: stretch;
+  }
+
+  .md-typeset .cta a.md-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .md-typeset .section-header {
+    margin-top: 2.8rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Focus states — visible keyboard focus on all interactive elements
+   --------------------------------------------------------------------------- */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--safeai-focus-ring);
+  border-radius: 6px;
+}
+
+.md-typeset .cta a.md-button:focus-visible {
+  box-shadow: var(--safeai-focus-ring);
+}
+
+.md-tabs__link:focus-visible,
+.md-nav__link:focus-visible,
+.md-search__input:focus-visible {
+  box-shadow: var(--safeai-focus-ring);
+  border-radius: 6px;
+}
+
+.md-header__button:focus-visible {
+  box-shadow: var(--safeai-focus-ring);
+  border-radius: 6px;
+}
+
+.md-typeset a:focus-visible {
+  box-shadow: var(--safeai-focus-ring);
+  border-radius: 4px;
+}
+
+.md-typeset .architecture-link:focus-visible {
+  box-shadow: var(--safeai-focus-ring);
+  border-radius: 4px;
+}
+
+.md-typeset .feature-card:focus-within {
+  border-color: var(--safeai-accent);
+  box-shadow: 0 0 0 1px var(--safeai-accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Hover & interactive states
+   --------------------------------------------------------------------------- */
+.md-header__button:hover {
+  opacity: 0.85;
+}
+
+.md-typeset .cta a.md-button:active {
+  transform: scale(0.98);
+}
+
+.md-typeset .feature-card:active {
+  transform: scale(0.99);
+}
+
+/* ---------------------------------------------------------------------------
+   Prefers reduced motion
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .md-typeset .feature-card:hover {
+    transform: none;
+  }
+
+  .md-typeset .cta a.md-button:active {
+    transform: none;
+  }
+
+  .md-typeset .feature-card:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Safe areas for notched devices
+   --------------------------------------------------------------------------- */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .md-header {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .md-footer {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .md-content__inner {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Miscellaneous
+   --------------------------------------------------------------------------- */
+.md-search__overlay {
+  overscroll-behavior: contain;
+}
+
+[id] {
+  scroll-margin-top: 4rem;
+}
