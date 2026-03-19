@@ -7,10 +7,18 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
 if TYPE_CHECKING:
     from safeai.advanced import AdvancedAPI
+    from safeai.intelligence.backend import AIBackendRegistry
+    from safeai.middleware.autogen import SafeAIAutoGenAdapter
+    from safeai.middleware.claude_adk import SafeAIClaudeADKAdapter
+    from safeai.middleware.crewai import SafeAICrewAIAdapter
+    from safeai.middleware.google_adk import SafeAIGoogleADKAdapter
+    from safeai.middleware.langchain import SafeAILangChainAdapter
+
+_F = TypeVar("_F", bound=Callable[..., Any])
 
 from safeai.config.loader import (
     load_config,
@@ -19,6 +27,7 @@ from safeai.config.loader import (
     load_memory_bundle,
     load_policy_bundle,
 )
+from safeai.config.models import SecretBackendConfig
 from safeai.core.approval import ApprovalManager, ApprovalRequest
 from safeai.core.audit import AuditEvent, AuditLogger
 from safeai.core.classifier import Classifier
@@ -815,7 +824,7 @@ class SafeAI:
         """
         self.secrets.register_backend(name, backend, replace=replace)
 
-    def _register_secret_backend_from_config(self, cfg) -> None:
+    def _register_secret_backend_from_config(self, cfg: SecretBackendConfig) -> None:
         """Register a secret backend from YAML config."""
         import os
         if cfg.type == "vault":
@@ -1107,7 +1116,7 @@ class SafeAI:
             dict(response),
         )
 
-    def wrap(self, fn: Any) -> Any:
+    def wrap(self, fn: _F) -> _F:
         """Wrap a function for use with framework adapters.
 
         Args:
@@ -1120,33 +1129,33 @@ class SafeAI:
         def _wrapped(*args: Any, **kwargs: Any) -> Any:
             return fn(*args, **kwargs)
 
-        return _wrapped
+        return _wrapped  # type: ignore[return-value]
 
-    def langchain_adapter(self):
+    def langchain_adapter(self) -> "SafeAILangChainAdapter":
         """Return a LangChain adapter bound to this SafeAI instance."""
         from safeai.middleware.langchain import SafeAILangChainAdapter
 
         return SafeAILangChainAdapter(self)
 
-    def claude_adk_adapter(self):
+    def claude_adk_adapter(self) -> "SafeAIClaudeADKAdapter":
         """Return a Claude ADK adapter bound to this SafeAI instance."""
         from safeai.middleware.claude_adk import SafeAIClaudeADKAdapter
 
         return SafeAIClaudeADKAdapter(self)
 
-    def google_adk_adapter(self):
+    def google_adk_adapter(self) -> "SafeAIGoogleADKAdapter":
         """Return a Google ADK adapter bound to this SafeAI instance."""
         from safeai.middleware.google_adk import SafeAIGoogleADKAdapter
 
         return SafeAIGoogleADKAdapter(self)
 
-    def crewai_adapter(self):
+    def crewai_adapter(self) -> "SafeAICrewAIAdapter":
         """Return a CrewAI adapter bound to this SafeAI instance."""
         from safeai.middleware.crewai import SafeAICrewAIAdapter
 
         return SafeAICrewAIAdapter(self)
 
-    def autogen_adapter(self):
+    def autogen_adapter(self) -> "SafeAIAutoGenAdapter":
         """Return an AutoGen adapter bound to this SafeAI instance."""
         from safeai.middleware.autogen import SafeAIAutoGenAdapter
 
@@ -1227,7 +1236,7 @@ class SafeAI:
 
     # --- Intelligence layer (lazy imports) ---
 
-    def _ensure_ai_registry(self) -> Any:
+    def _ensure_ai_registry(self) -> "AIBackendRegistry":
         if self._ai_backends is None:
             from safeai.intelligence.backend import AIBackendRegistry
 
